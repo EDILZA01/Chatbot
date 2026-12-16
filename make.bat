@@ -42,10 +42,10 @@ if not exist "%PY%" (
 set HF_HUB_OFFLINE=1
 set TRANSFORMERS_OFFLINE=1
 echo [make] Verificando estilo con ruff...
-"%PY%" -m ruff check src scripts tests
+"%PY%" -m ruff check app src scripts tests
 if errorlevel 1 exit /b 1
 echo [make] Verificando formato con black...
-for %%D in (src scripts tests) do (
+for %%D in (app src scripts tests) do (
     for /r "%%D" %%F in (*.py) do (
         "%PY%" -m black --quiet --check "%%F"
         if errorlevel 1 exit /b 1
@@ -57,9 +57,9 @@ if errorlevel 1 exit /b 1
 exit /b 0
 
 :lint
-"%PY%" -m ruff check src scripts tests
+"%PY%" -m ruff check app src scripts tests
 if errorlevel 1 exit /b 1
-for %%D in (src scripts tests) do (
+for %%D in (app src scripts tests) do (
     for /r "%%D" %%F in (*.py) do (
         "%PY%" -m black --quiet --check "%%F"
         if errorlevel 1 exit /b 1
@@ -68,8 +68,8 @@ for %%D in (src scripts tests) do (
 exit /b 0
 
 :format
-"%PY%" -m ruff check --fix src scripts tests
-for %%D in (src scripts tests) do (
+"%PY%" -m ruff check --fix app src scripts tests
+for %%D in (app src scripts tests) do (
     for /r "%%D" %%F in (*.py) do (
         "%PY%" -m black --quiet "%%F"
         if errorlevel 1 exit /b 1

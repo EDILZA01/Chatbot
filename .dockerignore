@@ -1,0 +1,37 @@
+# Entorno local y cachés
+.git/
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Herramientas de calidad y pruebas
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.coverage
+htmlcov/
+tests/
+
+# Modelos locales (se descargan durante el docker build)
+models/*
+!models/.gitkeep
+
+# Datos, reportes y notebooks no necesarios en el contenedor
+data/
+notebooks/
+reports/
+docs/
+
+# Variables de entorno y logs
+.env
+.env.*
+*.log
+logs/
+.DS_Store
+Thumbs.db

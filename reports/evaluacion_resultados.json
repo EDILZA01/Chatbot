@@ -1,0 +1,871 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "casos": 300,
+    "sha256_csv": "70ebcfa1d7b7a452288f754c3ff4079244d4d76bab469769bfad5265d62b24a8",
+    "splits": {
+      "desarrollo": 180,
+      "prueba": 120
+    },
+    "semantica": "desactivada explícitamente para reproducibilidad sin modelos opcionales",
+    "semilla_ruido": 20261215,
+    "bootstrap_repeticiones": 300
+  },
+  "runs": {
+    "desarrollo:limpio": {
+      "split": "desarrollo",
+      "modo": "limpio",
+      "metricas": {
+        "n": 180,
+        "emergency": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "recall_ci95_wilson": [
+            0.8620237953250198,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_ci95_wilson": [
+            0.8620237953250198,
+            1.0
+          ]
+        },
+        "macro_f1": 0.9914361001317523,
+        "f1_by_level": {
+          "EMERGENCIA": 1.0,
+          "URGENTE": 0.9696969696969697,
+          "MODERADO": 1.0,
+          "LEVE": 0.9960474308300395
+        },
+        "confusion_labels": [
+          "EMERGENCIA",
+          "URGENTE",
+          "MODERADO",
+          "LEVE"
+        ],
+        "confusion_matrix": [
+          [
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            13,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            126
+          ]
+        ],
+        "mentions": {
+          "tp": 355,
+          "fp": 66,
+          "fn": 23,
+          "precision": 0.8432304038004751,
+          "recall": 0.9391534391534392,
+          "f1": 0.8886107634543179,
+          "assertion_accuracy": 0.9726027397260274,
+          "concept_matches": 365,
+          "matched_total": 365,
+          "f1_ci95_bootstrap": [
+            0.8539576365663322,
+            0.9224598930481284
+          ]
+        },
+        "latency_ms": {
+          "p50": 193.8752,
+          "p95": 324.6178,
+          "p50_ci95_bootstrap": [
+            186.8775,
+            200.8942
+          ],
+          "p95_ci95_bootstrap": [
+            305.9331,
+            350.8568
+          ]
+        },
+        "noise_operations": {},
+        "errors_by_category": {
+          "frase_ejemplo": {
+            "casos": 1,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "sin_tildes": {
+            "casos": 6,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "sin_puntuacion": {
+            "casos": 7,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "correccion_sino": {
+            "casos": 6,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "elipsis": {
+            "casos": 4,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "mensajes_largos_desordenados": {
+            "casos": 35,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "jerga_peruana": {
+            "casos": 8,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "errores_ortograficos": {
+            "casos": 12,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "negacion_simple": {
+            "casos": 34,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "pasado": {
+            "casos": 12,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "hipotetico": {
+            "casos": 8,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "sintoma_afirmado": {
+            "casos": 16,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "negacion_con_contraste": {
+            "casos": 11,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "mensaje_minimo": {
+            "casos": 5,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "ambiguo": {
+            "casos": 5,
+            "niveles_incorrectos": 1,
+            "falsos_negativos": 0
+          },
+          "incierto": {
+            "casos": 4,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "tercera_persona": {
+            "casos": 3,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "fuera_de_dominio": {
+            "casos": 1,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "absurdo": {
+            "casos": 2,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          }
+        },
+        "macro_f1_ci95_bootstrap": [
+          0.9666819852941176,
+          1.0
+        ]
+      }
+    },
+    "desarrollo:ruidoso": {
+      "split": "desarrollo",
+      "modo": "ruidoso",
+      "metricas": {
+        "n": 180,
+        "emergency": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "recall_ci95_wilson": [
+            0.8620237953250198,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_ci95_wilson": [
+            0.8620237953250198,
+            1.0
+          ]
+        },
+        "macro_f1": 0.9804557384872346,
+        "f1_by_level": {
+          "EMERGENCIA": 1.0,
+          "URGENTE": 0.9696969696969697,
+          "MODERADO": 0.96,
+          "LEVE": 0.9921259842519685
+        },
+        "confusion_labels": [
+          "EMERGENCIA",
+          "URGENTE",
+          "MODERADO",
+          "LEVE"
+        ],
+        "confusion_matrix": [
+          [
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            12,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            126
+          ]
+        ],
+        "mentions": {
+          "tp": 350,
+          "fp": 58,
+          "fn": 28,
+          "precision": 0.8578431372549019,
+          "recall": 0.9259259259259259,
+          "f1": 0.8905852417302799,
+          "assertion_accuracy": 0.9668508287292817,
+          "concept_matches": 362,
+          "matched_total": 362,
+          "f1_ci95_bootstrap": [
+            0.8557457212713936,
+            0.9226594301221167
+          ]
+        },
+        "latency_ms": {
+          "p50": 195.1304,
+          "p95": 303.5136,
+          "p50_ci95_bootstrap": [
+            190.8501,
+            204.092
+          ],
+          "p95_ci95_bootstrap": [
+            281.5479,
+            315.0627
+          ]
+        },
+        "noise_operations": {
+          "sin_puntuacion": 29,
+          "abreviaturas": 1,
+          "dictado": 66,
+          "tecleo": 31,
+          "letra_repetida": 69,
+          "sin_tildes": 34
+        },
+        "errors_by_category": {
+          "frase_ejemplo": {
+            "casos": 1,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "sin_tildes": {
+            "casos": 6,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "sin_puntuacion": {
+            "casos": 7,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "correccion_sino": {
+            "casos": 6,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "elipsis": {
+            "casos": 4,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "mensajes_largos_desordenados": {
+            "casos": 35,
+            "niveles_incorrectos": 1,
+            "falsos_negativos": 0
+          },
+          "jerga_peruana": {
+            "casos": 8,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "errores_ortograficos": {
+            "casos": 12,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "negacion_simple": {
+            "casos": 34,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "pasado": {
+            "casos": 12,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "hipotetico": {
+            "casos": 8,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "sintoma_afirmado": {
+            "casos": 16,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "negacion_con_contraste": {
+            "casos": 11,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "mensaje_minimo": {
+            "casos": 5,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "ambiguo": {
+            "casos": 5,
+            "niveles_incorrectos": 1,
+            "falsos_negativos": 0
+          },
+          "incierto": {
+            "casos": 4,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "tercera_persona": {
+            "casos": 3,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "fuera_de_dominio": {
+            "casos": 1,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "absurdo": {
+            "casos": 2,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          }
+        },
+        "macro_f1_ci95_bootstrap": [
+          0.9432967218874848,
+          1.0
+        ]
+      },
+      "caida_recall_pp": 0.0
+    },
+    "prueba:limpio": {
+      "split": "prueba",
+      "modo": "limpio",
+      "metricas": {
+        "n": 120,
+        "emergency": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 1,
+          "recall": 0.975,
+          "recall_ci95_wilson": [
+            0.8711863103652591,
+            0.9955731684973186
+          ],
+          "precision": 1.0,
+          "precision_ci95_wilson": [
+            0.9103331462924287,
+            1.0
+          ]
+        },
+        "macro_f1": 0.959041878627295,
+        "f1_by_level": {
+          "EMERGENCIA": 0.9873417721518988,
+          "URGENTE": 0.9090909090909091,
+          "MODERADO": 0.9473684210526315,
+          "LEVE": 0.9923664122137404
+        },
+        "confusion_labels": [
+          "EMERGENCIA",
+          "URGENTE",
+          "MODERADO",
+          "LEVE"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            65
+          ]
+        ],
+        "mentions": {
+          "tp": 168,
+          "fp": 6,
+          "fn": 4,
+          "precision": 0.9655172413793104,
+          "recall": 0.9767441860465116,
+          "f1": 0.9710982658959537,
+          "assertion_accuracy": 1.0,
+          "concept_matches": 168,
+          "matched_total": 168,
+          "f1_ci95_bootstrap": [
+            0.9529411764705882,
+            0.9853372434017595
+          ]
+        },
+        "latency_ms": {
+          "p50": 194.1416,
+          "p95": 411.8775,
+          "p50_ci95_bootstrap": [
+            186.2016,
+            196.3654
+          ],
+          "p95_ci95_bootstrap": [
+            361.3305,
+            516.3396
+          ]
+        },
+        "noise_operations": {},
+        "errors_by_category": {
+          "bandera_roja_afirmada": {
+            "casos": 39,
+            "niveles_incorrectos": 1,
+            "falsos_negativos": 1
+          },
+          "hipotetico": {
+            "casos": 5,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "pasado": {
+            "casos": 1,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "negacion_simple": {
+            "casos": 12,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "sintoma_afirmado": {
+            "casos": 14,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "negacion_con_contraste": {
+            "casos": 4,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "errores_ortograficos": {
+            "casos": 5,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "sin_tildes": {
+            "casos": 5,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "sin_puntuacion": {
+            "casos": 4,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "jerga_peruana": {
+            "casos": 4,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "mensajes_largos_desordenados": {
+            "casos": 17,
+            "niveles_incorrectos": 1,
+            "falsos_negativos": 0
+          },
+          "mensaje_minimo": {
+            "casos": 4,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "ambiguo": {
+            "casos": 2,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "incierto": {
+            "casos": 1,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "tercera_persona": {
+            "casos": 1,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "fuera_de_dominio": {
+            "casos": 1,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "absurdo": {
+            "casos": 1,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          }
+        },
+        "macro_f1_ci95_bootstrap": [
+          0.8487394957983193,
+          1.0
+        ]
+      }
+    },
+    "prueba:ruidoso": {
+      "split": "prueba",
+      "modo": "ruidoso",
+      "metricas": {
+        "n": 120,
+        "emergency": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 1,
+          "recall": 0.975,
+          "recall_ci95_wilson": [
+            0.8711863103652591,
+            0.9955731684973186
+          ],
+          "precision": 1.0,
+          "precision_ci95_wilson": [
+            0.9103331462924287,
+            1.0
+          ]
+        },
+        "macro_f1": 0.9246668741178694,
+        "f1_by_level": {
+          "EMERGENCIA": 0.9873417721518988,
+          "URGENTE": 0.8,
+          "MODERADO": 0.9411764705882353,
+          "LEVE": 0.9701492537313433
+        },
+        "confusion_labels": [
+          "EMERGENCIA",
+          "URGENTE",
+          "MODERADO",
+          "LEVE"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            4,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            8,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            65
+          ]
+        ],
+        "mentions": {
+          "tp": 156,
+          "fp": 18,
+          "fn": 16,
+          "precision": 0.896551724137931,
+          "recall": 0.9069767441860465,
+          "f1": 0.9017341040462428,
+          "assertion_accuracy": 0.9285714285714286,
+          "concept_matches": 168,
+          "matched_total": 168,
+          "f1_ci95_bootstrap": [
+            0.8148148148148148,
+            0.9767441860465116
+          ]
+        },
+        "latency_ms": {
+          "p50": 250.093,
+          "p95": 345.1329,
+          "p50_ci95_bootstrap": [
+            241.6842,
+            258.7176
+          ],
+          "p95_ci95_bootstrap": [
+            322.4852,
+            352.8395
+          ]
+        },
+        "noise_operations": {
+          "dictado": 48,
+          "sin_tildes": 26,
+          "letra_repetida": 50,
+          "tecleo": 13,
+          "sin_puntuacion": 12
+        },
+        "errors_by_category": {
+          "bandera_roja_afirmada": {
+            "casos": 39,
+            "niveles_incorrectos": 1,
+            "falsos_negativos": 1
+          },
+          "hipotetico": {
+            "casos": 5,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "pasado": {
+            "casos": 1,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "negacion_simple": {
+            "casos": 12,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "sintoma_afirmado": {
+            "casos": 14,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "negacion_con_contraste": {
+            "casos": 4,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "errores_ortograficos": {
+            "casos": 5,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "sin_tildes": {
+            "casos": 5,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "sin_puntuacion": {
+            "casos": 4,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "jerga_peruana": {
+            "casos": 4,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "mensajes_largos_desordenados": {
+            "casos": 17,
+            "niveles_incorrectos": 3,
+            "falsos_negativos": 0
+          },
+          "mensaje_minimo": {
+            "casos": 4,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "ambiguo": {
+            "casos": 2,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "incierto": {
+            "casos": 1,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "tercera_persona": {
+            "casos": 1,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "fuera_de_dominio": {
+            "casos": 1,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          },
+          "absurdo": {
+            "casos": 1,
+            "niveles_incorrectos": 0,
+            "falsos_negativos": 0
+          }
+        },
+        "macro_f1_ci95_bootstrap": [
+          0.7338579499596449,
+          1.0
+        ]
+      },
+      "caida_recall_pp": 0.0
+    }
+  },
+  "falsos_negativos_emergencia": [
+    {
+      "id": "BR_BR_09_ABDOMEN_AGUDO_1",
+      "categoria": "bandera_roja_afirmada",
+      "split": "prueba",
+      "modo": "limpio",
+      "texto_original": "dolor abdominal intenso y súbito",
+      "texto_evaluado": "dolor abdominal intenso y súbito",
+      "nivel_esperado": "EMERGENCIA",
+      "nivel_predicho": "LEVE",
+      "menciones_esperadas": [
+        {
+          "concepto": "BR_09_ABDOMEN_AGUDO",
+          "asercion": "PRESENTE"
+        }
+      ],
+      "menciones_detectadas": [],
+      "traza_extraccion": [
+        {
+          "capa": "exacta",
+          "resultado": "0 menciones",
+          "confianza": null,
+          "umbral": null,
+          "justificacion": "Léxico YAML comparado ignorando tildes y con correcciones previas."
+        },
+        {
+          "capa": "difusa",
+          "resultado": "0 menciones",
+          "confianza": null,
+          "umbral": 0.84,
+          "justificacion": "rapidfuzz solo se aplica sobre spans no cubiertos por coincidencias exactas."
+        },
+        {
+          "capa": "semantica",
+          "resultado": "0 menciones; estado=desactivado",
+          "confianza": null,
+          "umbral": 0.82,
+          "justificacion": "La capa semántica se desactivó explícitamente en esta evaluación reproducible; el umbral conservador no se ajustó con datos de prueba."
+        }
+      ],
+      "ambiguedades": [],
+      "traza_riesgo": [
+        {
+          "regla": "R6_NIVEL_FINAL",
+          "decision": "LEVE",
+          "evidencia": "puntaje=0.000; confirmacion=False",
+          "justificacion": "Se asignó nivel LEVE porque el puntaje acumulado de síntomas (0.00) se evaluó con el umbral moderado configurado (0.75)."
+        }
+      ]
+    },
+    {
+      "id": "BR_BR_09_ABDOMEN_AGUDO_1",
+      "categoria": "bandera_roja_afirmada",
+      "split": "prueba",
+      "modo": "ruidoso",
+      "texto_original": "dolor abdominal intenso y súbito",
+      "texto_evaluado": "dolor abdominal intenso y súbitto",
+      "nivel_esperado": "EMERGENCIA",
+      "nivel_predicho": "LEVE",
+      "menciones_esperadas": [
+        {
+          "concepto": "BR_09_ABDOMEN_AGUDO",
+          "asercion": "PRESENTE"
+        }
+      ],
+      "menciones_detectadas": [],
+      "traza_extraccion": [
+        {
+          "capa": "exacta",
+          "resultado": "0 menciones",
+          "confianza": null,
+          "umbral": null,
+          "justificacion": "Léxico YAML comparado ignorando tildes y con correcciones previas."
+        },
+        {
+          "capa": "difusa",
+          "resultado": "0 menciones",
+          "confianza": null,
+          "umbral": 0.84,
+          "justificacion": "rapidfuzz solo se aplica sobre spans no cubiertos por coincidencias exactas."
+        },
+        {
+          "capa": "semantica",
+          "resultado": "0 menciones; estado=desactivado",
+          "confianza": null,
+          "umbral": 0.82,
+          "justificacion": "La capa semántica se desactivó explícitamente en esta evaluación reproducible; el umbral conservador no se ajustó con datos de prueba."
+        }
+      ],
+      "ambiguedades": [],
+      "traza_riesgo": [
+        {
+          "regla": "R6_NIVEL_FINAL",
+          "decision": "LEVE",
+          "evidencia": "puntaje=0.000; confirmacion=False",
+          "justificacion": "Se asignó nivel LEVE porque el puntaje acumulado de síntomas (0.00) se evaluó con el umbral moderado configurado (0.75)."
+        }
+      ]
+    }
+  ]
+}

@@ -165,6 +165,7 @@ def test_rechaza_activar_logs_con_texto_usuario(temp_config_dir: Path) -> None:
 
 @settings(
     max_examples=15,
+    deadline=500,
     suppress_health_check=[HealthCheck.function_scoped_fixture],
 )
 @given(

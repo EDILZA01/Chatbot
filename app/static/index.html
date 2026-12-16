@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f8fc">
+    <title>Orientación preliminar de salud</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/chat.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <p class="eyebrow">Orientación de salud</p>
+        <h1>¿Cómo te sientes?</h1>
+        <p class="intro">Cuéntame qué molestias tienes. Te ayudaré a identificar el nivel de atención recomendado.</p>
+      </header>
+
+      <aside class="legal-notice" aria-label="Aviso importante">
+        <strong>Aviso importante:</strong> esta herramienta ofrece orientación preliminar automatizada.
+        No realiza diagnósticos ni reemplaza la atención de un profesional de salud. Ante una emergencia,
+        llama al 106 (SAMU) o al 116 (Bomberos), o acude a urgencias.
+      </aside>
+
+      <section class="chat-card" aria-label="Conversación de orientación">
+        <div id="status" class="status" role="status" aria-live="polite">Conectando…</div>
+        <div id="messages" class="messages" aria-live="polite" aria-relevant="additions"></div>
+        <div id="emergency-actions" class="emergency-actions" hidden></div>
+        <form id="chat-form" class="chat-form">
+          <label for="message">Tu mensaje</label>
+          <div class="input-row">
+            <textarea id="message" name="mensaje" rows="2" maxlength="1000"
+              placeholder="Por ejemplo: tengo tos desde ayer" required></textarea>
+            <button id="send-button" type="submit">Enviar</button>
+          </div>
+          <p class="input-hint">
+            Enter para enviar · Shift+Enter para una nueva línea.
+            No incluyas datos personales como tu nombre completo o dirección.
+          </p>
+        </form>
+        <div class="toolbar">
+          <button id="reset-button" class="secondary-button" type="button">Nueva consulta</button>
+          <button id="debug-button" class="secondary-button" type="button" hidden>Modo explicación</button>
+        </div>
+        <pre id="debug-output" class="debug-output" aria-live="polite" hidden></pre>
+      </section>
+      <p class="footer-note">Si los síntomas empeoran rápidamente, busca atención médica de inmediato.</p>
+    </main>
+  </body>
+</html>

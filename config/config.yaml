@@ -1,5 +1,13 @@
 version: "1.0"
 
+debug: false
+
+api:
+  cors_origins: []
+  # Detrás de Cloudflare Tunnel las peticiones comparten IP de origen; 120 req/min evita 429 globales.
+  rate_limit_requests: 120
+  rate_limit_window_seconds: 60
+
 sistema:
   nombre: "Asistente Preliminar de Orientación y Triaje Clínico (PLN)"
   idioma: "es-PE"

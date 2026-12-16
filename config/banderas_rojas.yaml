@@ -20,6 +20,8 @@ banderas_rojas:
       - "me aprieta el pecho"
       - "dolor adentro del pecho"
       - "me duele adentro del corazón"
+      - "me late fuerte el corazón"
+      - "palpitaciones fuertes"
       - "peso fuerte en el pechito"
       - "dolor en el lado del corazón"
       - "siento una plancha en el pecho"
@@ -51,9 +53,12 @@ banderas_rojas:
       - "sensación de asfixia"
     expresiones_coloquiales:
       - "me ahogo"
+      - "se me va el aire"
       - "se me cierra el pecho"
       - "no me entra el aire"
       - "me falta demasiado el aire"
+      - "me falta el aire"
+      - "como que me falta el aire"
       - "fatiga fuerte que no me deja respirar"
       - "soroche muy fuerte con ahogo"
       - "boqueo por aire"
@@ -68,7 +73,7 @@ banderas_rojas:
       - "en reposo"
       - "labios morados"
       - "al hablar se corta"
-    confianza_minima: 0.70
+    confianza_minima: 0.86
     requiere_confirmacion: false
 
   - id: BR_03_PERDIDA_CONCIENCIA

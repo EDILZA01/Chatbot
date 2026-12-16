@@ -16,6 +16,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 from typing import Any, Literal
+from urllib.parse import urlsplit
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
@@ -396,6 +397,49 @@ class ConversacionConfig(ModeloEstricto):
     longitud_maxima_mensaje_caracteres: int = Field(ge=50, le=10000)
 
 
+class ApiConfig(ModeloEstricto):
+    """Límites de transporte y orígenes permitidos para la API web."""
+
+    cors_origins: list[str] = Field(default_factory=list)
+    rate_limit_requests: int = Field(default=30, ge=1, le=10000)
+    rate_limit_window_seconds: int = Field(default=60, ge=1, le=3600)
+
+    @field_validator("cors_origins")
+    @classmethod
+    def _validar_origenes_cors(cls, origenes: list[str]) -> list[str]:
+        normalizados: list[str] = []
+        vistos: set[str] = set()
+        for origen in origenes:
+            valor = origen.strip().rstrip("/")
+            parsed = urlsplit(valor)
+            try:
+                puerto = parsed.port
+            except ValueError as exc:
+                raise ValueError(f"Origen CORS inválido: '{origen}'.") from exc
+            if (
+                parsed.scheme not in {"http", "https"}
+                or not parsed.hostname
+                or parsed.username is not None
+                or parsed.password is not None
+                or parsed.path
+                or parsed.query
+                or parsed.fragment
+                or valor == "*"
+            ):
+                raise ValueError(
+                    "Cada origen CORS debe ser un origen HTTP(S) explícito, "
+                    "sin ruta ni credenciales."
+                )
+            origen_normalizado = f"{parsed.scheme}://{parsed.hostname}"
+            if puerto is not None:
+                origen_normalizado += f":{puerto}"
+            clave = origen_normalizado.casefold()
+            if clave not in vistos:
+                vistos.add(clave)
+                normalizados.append(origen_normalizado)
+        return normalizados
+
+
 class LineaEmergenciaConfig(ModeloEstricto):
     """Línea telefónica oficial de emergencia."""
 
@@ -431,6 +475,8 @@ class ConfigGeneralArchivo(ModeloEstricto):
     conversacion: ConversacionConfig
     telefonos_emergencia: TelefonosEmergenciaConfig
     depuracion: DepuracionConfig
+    debug: bool = False
+    api: ApiConfig = Field(default_factory=ApiConfig)
 
 
 # ---------------------------------------------------------------------------
@@ -451,6 +497,14 @@ class PlantillaNivelConfig(ModeloEstricto):
     titulo: str = Field(min_length=5)
     cuerpo: str = Field(min_length=20)
     cierre: str = Field(min_length=10)
+    aperturas: list[str] = Field(default_factory=list)
+
+    @field_validator("aperturas")
+    @classmethod
+    def _check_aperturas(cls, valor: list[str]) -> list[str]:
+        if any(not apertura.strip() for apertura in valor):
+            raise ValueError("Las variantes de apertura no pueden estar vacías.")
+        return valor
 
     @model_validator(mode="after")
     def _check_recordatorio_legal(self) -> PlantillaNivelConfig:
@@ -473,6 +527,9 @@ class SituacionesConversacionalesConfig(ModeloEstricto):
     aclaracion_ambiguedad: str = Field(min_length=10)
     consulta_tercero: str = Field(min_length=10)
     mensaje_vacio_o_ilegible: str = Field(min_length=10)
+    rechazo_contar_sintomas: str = Field(min_length=10)
+    ausencia_de_malestar: str = Field(min_length=10)
+    espera_activa_sin_sintomas: str = Field(min_length=10)
     limite_turnos_alcanzado: str = Field(min_length=10)
 
 
@@ -486,11 +543,30 @@ class MensajesArchivo(ModeloEstricto):
 
     @model_validator(mode="after")
     def _check_niveles_obligatorios(self) -> MensajesArchivo:
-        requeridos = {"EMERGENCIA", "NO_EMERGENCIA"}
+        niveles_nlg = ("EMERGENCIA", "URGENTE", "MODERADO", "LEVE")
+        requeridos = set(niveles_nlg) | {"NO_EMERGENCIA"}
         faltantes = requeridos - set(self.plantillas_nivel.keys())
         if faltantes:
             lista = ", ".join(sorted(faltantes))
             raise ValueError(f"Faltan plantillas obligatorias en 'plantillas_nivel': {lista}.")
+        for nivel in niveles_nlg:
+            plantilla = self.plantillas_nivel[nivel]
+            placeholders = {"{apertura}", "{resumen}"}
+            placeholders.add("{telefonos}" if nivel == "EMERGENCIA" else "{tel_samu}")
+            if nivel != "EMERGENCIA":
+                placeholders.add("{especialidad}")
+            faltantes_plantilla = {
+                placeholder for placeholder in placeholders if placeholder not in plantilla.cuerpo
+            }
+            if faltantes_plantilla or not plantilla.aperturas:
+                raise ValueError(
+                    f"La plantilla NLG '{nivel}' requiere aperturas y placeholders "
+                    f"{', '.join(sorted(placeholders))}."
+                )
+            if nivel not in plantilla.titulo:
+                raise ValueError(
+                    f"El título de la plantilla NLG '{nivel}' debe conservar el nivel."
+                )
         return self
 
 
@@ -668,9 +744,7 @@ def _leer_yaml(ruta: Path) -> dict[str, Any]:
                 f"línea {mark.line + 1}, columna {mark.column + 1}: "
                 f"{getattr(exc, 'problem', 'sintaxis YAML inválida')}"
             )
-        raise ErrorConfiguracionTriaje(
-            f"YAML mal formado en '{ruta.name}' ({detalle})."
-        ) from exc
+        raise ErrorConfiguracionTriaje(f"YAML mal formado en '{ruta.name}' ({detalle}).") from exc
 
     if not isinstance(datos, dict):
         raise ErrorConfiguracionTriaje(
@@ -729,9 +803,7 @@ def cargar_base_conocimiento(
     """
     carpeta = Path(config_dir)
     if not carpeta.exists() or not carpeta.is_dir():
-        raise ErrorConfiguracionTriaje(
-            f"El directorio de configuración no existe: {carpeta}"
-        )
+        raise ErrorConfiguracionTriaje(f"El directorio de configuración no existe: {carpeta}")
 
     banderas_doc: BanderasRojasArchivo = _validar_modelo(
         BanderasRojasArchivo,

@@ -14,12 +14,49 @@ plantillas_nivel:
   EMERGENCIA:
     titulo: "ALERTA DE EMERGENCIA — ATENCIÓN MÉDICA INMEDIATA"
     cuerpo: >-
-      Por los signos descritos ({motivos_detectados}), tu situación requiere
-      evaluación médica presencial de EMERGENCIA AHORA MISMO.
-      Comunícate de inmediato al {tel_samu} (SAMU) o al {tel_bomberos} (Bomberos),
-      o acude acompañado al servicio de emergencias hospitalario más cercano.
-      No conduzcas por tu cuenta.
+      {apertura}, {resumen}. No puedo descartar un problema que necesita atención
+      inmediata. Llama al {telefonos}, o acude ahora a urgencias. No conduzcas por tu
+      cuenta.
     cierre: "{recordatorio_alerta}"
+    aperturas:
+      - "Por lo que describes"
+      - "Por lo que entendí"
+
+  URGENTE:
+    titulo: "ORIENTACIÓN URGENTE — BUSCA ATENCIÓN MÉDICA HOY"
+    cuerpo: >-
+      {apertura}, {resumen}. Busca valoración médica urgente en {especialidad}.
+      Mientras la consigues, evita esfuerzos y no inicies medicamentos nuevos sin
+      indicación profesional. Si empeoras rápidamente o aparece una señal de alarma,
+      acude de inmediato a urgencias o llama al {tel_samu} (SAMU).
+    cierre: "{recordatorio_alerta}"
+    aperturas:
+      - "Por lo que describes"
+      - "Entiendo lo que cuentas"
+
+  MODERADO:
+    titulo: "ORIENTACIÓN — NIVEL MODERADO — VALORACIÓN MÉDICA OPORTUNA"
+    cuerpo: >-
+      {apertura}, {resumen}. Solicita una valoración médica oportuna en
+      {especialidad}. Descansa y evita esfuerzos; no inicies medicamentos nuevos sin
+      indicación profesional. Si empeoras rápidamente o aparece una señal de alarma,
+      acude a urgencias o llama al {tel_samu} (SAMU).
+    cierre: "{recordatorio_alerta}"
+    aperturas:
+      - "Gracias por contármelo"
+      - "Por lo que entendí"
+
+  LEVE:
+    titulo: "ORIENTACIÓN LEVE — CUIDADOS GENERALES"
+    cuerpo: >-
+      {apertura}, {resumen}. Puedes descansar y observar cómo evoluciona;
+      si no mejora, consulta con {especialidad}. Evita esfuerzos y no inicies
+      medicamentos nuevos sin indicación profesional. Si empeoras rápidamente o aparece
+      una señal de alarma, acude a urgencias o llama al {tel_samu} (SAMU).
+    cierre: "{recordatorio_alerta}"
+    aperturas:
+      - "Por lo que comentas"
+      - "Entiendo lo que refieres"
 
   EMERGENCIA_SALUD_MENTAL:
     titulo: "ALERTA PRIORITARIA DE APOYO Y EMERGENCIA EN SALUD MENTAL"
@@ -67,6 +104,18 @@ situaciones_conversacionales:
   mensaje_vacio_o_ilegible: >-
     No logré identificar síntomas claros en tu mensaje (intento {intento_actual} de {max_intentos}).
     Por favor escríbeme qué molestia física o síntoma presentas (por ejemplo: fiebre, dolor en alguna parte).
+  rechazo_contar_sintomas: >-
+    Entiendo que no quieras contarme ahora y respeto tu espacio. Ten en cuenta que estoy aquí
+    para leerte en cualquier momento si cambias de opinión o si empiezas a sentir alguna
+    molestia. Si llegas a tener una emergencia, recuerda llamar de inmediato al {tel_samu} (SAMU).
+  ausencia_de_malestar: >-
+    Me alegra saber que no tienes molestias en este momento. Si más adelante presentas algún
+    síntoma o necesitas orientación, escríbeme con confianza. Ante cualquier urgencia, recuerda
+    comunicarte al {tel_samu} (SAMU).
+  espera_activa_sin_sintomas: >-
+    Gracias por aclararlo. Por ahora no tengo síntomas actuales confirmados. Si tienes otra
+    molestia o necesitas orientación, puedes escribirme cuando quieras. Ante una urgencia,
+    llama al {tel_samu} (SAMU).
   limite_turnos_alcanzado: >-
     Hemos alcanzado el límite de turnos de orientación preliminar. Por seguridad, si persiste
     cualquier molestia importante comunícate a la Línea {tel_minsa} (Salud MINSA) o acude a
