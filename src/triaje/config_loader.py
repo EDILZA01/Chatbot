@@ -495,6 +495,57 @@ class MensajesArchivo(ModeloEstricto):
 
 
 # ---------------------------------------------------------------------------
+# 6b. Preprocesamiento y protección léxica (preprocesamiento.yaml)
+# ---------------------------------------------------------------------------
+
+
+class ParametrosFuzzyPreprocConfig(ModeloEstricto):
+    """Parámetros por longitud y similitud fonética para rapidfuzz."""
+
+    min_longitud_token: int = Field(ge=3, le=10)
+    umbral_longitud_4: float = Field(ge=0.5, le=1.0)
+    umbral_longitud_5_6: float = Field(ge=0.5, le=1.0)
+    umbral_longitud_7_mas: float = Field(ge=0.5, le=1.0)
+    umbral_fonetico_alto: float = Field(ge=0.5, le=1.0)
+    umbral_lexico_con_fonetica_exacta: float = Field(ge=0.5, le=1.0)
+
+
+class PreprocesamientoArchivo(ModeloEstricto):
+    """Estructura raíz de `preprocesamiento.yaml`."""
+
+    version: str = Field(min_length=1)
+    emojis_clinicos: dict[str, str] = Field(min_length=1)
+    abreviaturas: dict[str, str] = Field(min_length=1)
+    errores_frecuentes_directos: dict[str, str] = Field(min_length=1)
+    vocabulario_clinico_canonico: list[str] = Field(min_length=1)
+    tildes_clinicas_inequivocas: dict[str, str] = Field(min_length=1)
+    palabras_protegidas: list[str] = Field(min_length=20)
+    parametros_fuzzy: ParametrosFuzzyPreprocConfig
+
+    @field_validator("vocabulario_clinico_canonico", "palabras_protegidas")
+    @classmethod
+    def _check_listas_preproc(cls, valor: list[str], info: Any) -> list[str]:
+        return _validar_lista_textos_no_vacios(valor, str(info.field_name))
+
+    @model_validator(mode="after")
+    def _check_sin_colision_protegidas(self) -> PreprocesamientoArchivo:
+        protegidas = {normalizar_clave_lexica(p) for p in self.palabras_protegidas}
+        for abrev in self.abreviaturas:
+            if normalizar_clave_lexica(abrev) in protegidas:
+                raise ValueError(
+                    f"Conflicto en preprocesamiento.yaml: la abreviatura '{abrev}' "
+                    "también figura en 'palabras_protegidas'."
+                )
+        for err in self.errores_frecuentes_directos:
+            if normalizar_clave_lexica(err) in protegidas:
+                raise ValueError(
+                    f"Conflicto en preprocesamiento.yaml: el error '{err}' "
+                    "también figura en 'palabras_protegidas'."
+                )
+        return self
+
+
+# ---------------------------------------------------------------------------
 # 7. Agregado completo con validación cruzada entre archivos
 # ---------------------------------------------------------------------------
 
@@ -508,6 +559,7 @@ class BaseConocimientoTriaje(ModeloEstricto):
     modificadores_doc: ModificadoresArchivo
     config_doc: ConfigGeneralArchivo
     mensajes_doc: MensajesArchivo
+    preprocesamiento_doc: PreprocesamientoArchivo
 
     @property
     def banderas_rojas(self) -> list[BanderaRojaConfig]:
@@ -718,6 +770,11 @@ def cargar_base_conocimiento(
         _leer_yaml(carpeta / "mensajes.yaml"),
         "mensajes.yaml",
     )
+    preprocesamiento_doc: PreprocesamientoArchivo = _validar_modelo(
+        PreprocesamientoArchivo,
+        _leer_yaml(carpeta / "preprocesamiento.yaml"),
+        "preprocesamiento.yaml",
+    )
 
     try:
         return BaseConocimientoTriaje(
@@ -727,6 +784,7 @@ def cargar_base_conocimiento(
             modificadores_doc=modificadores_doc,
             config_doc=config_doc,
             mensajes_doc=mensajes_doc,
+            preprocesamiento_doc=preprocesamiento_doc,
         )
     except ValidationError as exc:
         raise ErrorConfiguracionTriaje(

@@ -28,3 +28,33 @@ Este documento registra y justifica las decisiones técnicas, lingüísticas y d
   2. Se incorporan regionalismos del español peruano y andino (*"me hinca"*, *"soroche"*, *"arrojar"*, *"fatiga"*, *"se me cierra el pecho"*, *"boca chueca"*, *"privado"*) y errores ortográficos frecuentes de teclado/fonética (*"pechi"*, *"corason"*, *"respirasion"*, *"desmallo"*).
   3. `config_loader.py` normaliza espacios y mayúsculas para detectar colisiones léxicas cruzadas entre banderas rojas y síntomas no críticos, IDs repetidos y referencias huérfanas hacia `partes_cuerpo.yaml`, emitiendo mensajes claros en español.
 - **Justificación:** Desplaza la detección de errores humanos en YAML al momento de carga (*fail-fast*), antes de atender a cualquier usuario.
+
+---
+
+## Fase 2 — Preprocesamiento Robusto con Trazabilidad de Offsets y Protección Léxica
+
+### ADR-005: Alineación Carácter-a-Carácter tras Normalización Unicode NFC
+- **Contexto:** Si un texto de entrada llega en Unicode descompuesto (`NFD`, común en macOS/iOS o copiado de mensajería, donde `á` ocupa 2 codepoints `a + U+0301`) o incluye emojis multipunto ZWJ (`😵‍💫`, `❤️‍🔥`), aplicar `.replace()` global antes de tokenizar desplaza todos los índices y corrompe los offsets respecto al texto original.
+- **Decisión:** Construir primero un mapa de alineación `NFC -> offsets_originales` codepoint por codepoint, escanear tokens sobre la secuencia NFC recuperando `(orig_start, orig_end)` exactos y aplicar todas las transformaciones (traducción/descarte de emojis, reducción de repeticiones, abreviaturas, restauración de tildes y corrección ortográfica) a nivel de token individual.
+- **Justificación:** Garantiza el invariante matemático `texto_original[token.start_char:token.end_char] == token.texto_original` para cualquier entrada Unicode arbitraria (verificado con `hypothesis`).
+
+### ADR-006: Comparación sin Tildes Preservando la `ñ` del Español
+- **Contexto:** Una eliminación ingenua de marcas diacríticas Unicode (`Mn` sobre `NFD`) convierte `ñ` en `n`, provocando colisiones semánticas graves en español (*daño* -> *dano*, *año* -> *ano*, *pequeño* -> *pequeno*). Asimismo, tildes diacríticas gramaticales (`si`/`sí`, `el`/`él`, `mi`/`mí`, `mas`/`más`) son ambiguas sin análisis sintáctico.
+- **Decisión:**
+  1. `quitar_tildes()` protege explícitamente `ñ/Ñ` antes de eliminar marcas agudas y diéresis (`áéíóúü -> aeiouu`).
+  2. La restauración automática de tildes en `texto_normalizado` solo se aplica sobre términos clínicos inequívocos (`corazon -> corazón`, `vomito -> vómito`, `torax -> tórax`) y corrige tildes hipercorrectas erróneas (`maréo -> mareo`), exponiendo además `texto_sin_tildes` y `forma_sin_tildes` por token.
+- **Justificación:** Permite equivalencia total entre `"corazon"` y `"corazón"` sin introducir falsas tildes diacríticas ni destruir la `ñ`.
+
+### ADR-007: Defensa en Capas contra Sobrecorrección en `rapidfuzz`
+- **Contexto:** En español existen decenas de pares mínimos entre palabras cotidianas y síntomas críticos (*pecas/pecho*, *liebre/fiebre*, *fibra/fiebre*, *bonito/vómito*, *calor-color/dolor*, *hago-lago/ahogo*, *marea/mareo*, *techo/pecho*). Un corrector difuso sin restricciones convertiría conversación inocua en falsas alarmas clínicas.
+- **Decisión:** Arquitectura secuencial de 4 barreras configuradas en `config/preprocesamiento.yaml`:
+  1. **Lista protegida prioritaria (`palabras_protegidas` + conectores de `modificadores.yaml`):** si el token está protegido (ej. `"pecas"`, `"bonito"`, `"liebre"`, `"adentro"`, `"sino"`), es intocable.
+  2. **Abreviaturas y errores clínicos frecuentes auditados:** resolución determinista de chat (`q`, `xq`, `pq`, `tb`, `tmb`, `dl`, `kbza`) y variantes conocidas.
+  3. **Filtro de vocabulario general español (`es_core_news_md`):** palabras válidas del español general con vector léxico conocido (excluyendo typos documentados en `/config`) no se envían al corrector difuso.
+  4. **`rapidfuzz` (`DamerauLevenshtein.normalized_similarity`) dirigido exclusivamente al vocabulario clínico:** solo para tokens desconocidos con longitud `>= 4`, umbral adaptativo por longitud y exigencia obligatoria de **coincidencia de grupo ortográfico inicial hispano (`b/v`, `c/k/q`, `c/s/z`, `g/j`, `h` muda + vocal) o similitud fonética hispana alta (`clave_fonetica_es >= 0.84`)**.
+- **Justificación:** Logra alta recuperación en errores reales de teclado y fonética peruana/andina (*pechi->pecho*, *fibre->fiebre*, *ajogo->ahogo*, *dolol->dolor*, *kabeza->cabeza*, *bomito->vómito*, *rrespirar/respiar->respirar*) con tasa 0 % de sobrecorrección sobre léxico protegido.
+
+### ADR-008: Trazabilidad de Correcciones en Memoria sin PII en Logs de Sistema
+- **Contexto:** El requisito 7 exige registrar `(original, corrección, motivo, confianza)` en el resultado de `preprocesar(texto)`, mientras que la Regla Permanente 7 prohíbe guardar datos personales o texto del usuario en logs.
+- **Decisión:** El detalle de correcciones se devuelve únicamente en la estructura en memoria `ResultadoPreprocesamiento.correcciones`; el `logger` de Python nunca vuelca tokens crudos ni el texto del usuario a archivos ni salida estándar.
+- **Justificación:** Satisface simultáneamente la auditabilidad del pipeline NLU y la privacidad clínica estricta.
