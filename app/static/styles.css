@@ -1,16 +1,16 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #17243a;
-  background: #edf3f8;
+  color: #e6edf5;
+  background: #0b111a;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --ink: #17243a;
-  --muted: #53647b;
-  --line: #d7e1eb;
-  --primary: #176b70;
-  --primary-dark: #10565b;
-  --surface: #fff;
+  --ink: #e6edf5;
+  --muted: #94a3b8;
+  --line: #233044;
+  --primary: #1b8a8f;
+  --primary-dark: #146c70;
+  --surface: #111926;
 }
 
 * {
@@ -22,9 +22,9 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 12% 4%, rgb(181 218 222 / 38%), transparent 34rem),
-    radial-gradient(ellipse at 92% 18%, rgb(210 223 239 / 48%), transparent 31rem),
-    #edf3f8;
+    radial-gradient(ellipse at 12% 4%, rgb(27 138 143 / 16%), transparent 34rem),
+    radial-gradient(ellipse at 92% 18%, rgb(59 130 246 / 12%), transparent 31rem),
+    #0b111a;
 }
 
 button,
@@ -52,10 +52,10 @@ textarea {
   width: 3.8rem;
   height: 3.8rem;
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 75%);
+  border: 1px solid rgb(255 255 255 / 16%);
   border-radius: 1.25rem;
   background: linear-gradient(145deg, #25858a, #145d63);
-  box-shadow: 0 0.65rem 1.4rem rgb(18 89 94 / 20%);
+  box-shadow: 0 0.65rem 1.4rem rgb(0 0 0 / 35%);
   color: #fff;
   content: "+";
   font-size: 2.6rem;
@@ -65,7 +65,7 @@ textarea {
 
 .eyebrow {
   margin: 0 0 0.35rem;
-  color: var(--primary-dark);
+  color: #5eead4;
   font-size: 0.78rem;
   font-weight: 750;
   letter-spacing: 0.11em;
@@ -90,18 +90,18 @@ h1 {
 .legal-notice {
   margin-bottom: 1rem;
   padding: 0.9rem 1.1rem;
-  border: 1px solid #e8c66b;
-  border-left: 5px solid #bb7e00;
+  border: 1px solid #6b4f15;
+  border-left: 5px solid #f59e0b;
   border-radius: 0.85rem;
-  background: #fff9e8;
-  box-shadow: 0 0.35rem 1rem rgb(87 63 8 / 5%);
-  color: #49380e;
+  background: #1f190c;
+  box-shadow: 0 0.35rem 1rem rgb(0 0 0 / 25%);
+  color: #fde68a;
   font-size: 0.94rem;
   line-height: 1.55;
 }
 
 .legal-notice strong {
-  color: #392b08;
+  color: #fef3c7;
 }
 
 .chat-card {
@@ -109,12 +109,12 @@ h1 {
   overflow: hidden;
   min-height: 30rem;
   flex-direction: column;
-  border: 1px solid rgb(202 215 228 / 90%);
+  border: 1px solid rgb(51 65 85 / 85%);
   border-radius: 1.25rem;
   background: var(--surface);
   box-shadow:
-    0 1.25rem 3rem rgb(35 57 77 / 9%),
-    0 0.2rem 0.6rem rgb(35 57 77 / 4%);
+    0 1.25rem 3rem rgb(0 0 0 / 45%),
+    0 0.2rem 0.6rem rgb(0 0 0 / 25%);
 }
 
 .status {
@@ -123,9 +123,9 @@ h1 {
   align-items: center;
   gap: 0.6rem;
   padding: 0.75rem 1.2rem;
-  border-bottom: 1px solid #e8edf2;
-  background: #fbfcfe;
-  color: #42566c;
+  border-bottom: 1px solid var(--line);
+  background: #0f1722;
+  color: #cbd5e1;
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -135,8 +135,8 @@ h1 {
   height: 0.55rem;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: #3a8b69;
-  box-shadow: 0 0 0 0.22rem rgb(58 139 105 / 12%);
+  background: #34d399;
+  box-shadow: 0 0 0 0.22rem rgb(52 211 153 / 16%);
   content: "";
 }
 
@@ -150,8 +150,8 @@ h1 {
   overflow-y: auto;
   padding: 1.25rem;
   background:
-    linear-gradient(rgb(248 250 252 / 80%), rgb(248 250 252 / 80%)),
-    radial-gradient(ellipse at 85% 10%, #e4f0f2, transparent 70%);
+    linear-gradient(rgb(13 20 31 / 92%), rgb(13 20 31 / 92%)),
+    radial-gradient(ellipse at 85% 10%, rgb(27 138 143 / 18%), transparent 70%);
   overscroll-behavior: contain;
   scroll-behavior: smooth;
 }
@@ -162,7 +162,7 @@ h1 {
   margin: 0;
   padding: 0.85rem 1rem;
   border-radius: 1rem;
-  box-shadow: 0 0.2rem 0.6rem rgb(29 51 71 / 5%);
+  box-shadow: 0 0.2rem 0.6rem rgb(0 0 0 / 22%);
   line-height: 1.55;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -170,10 +170,10 @@ h1 {
 
 .message-assistant {
   align-self: flex-start;
-  border: 1px solid #e0e8ef;
+  border: 1px solid #263549;
   border-bottom-left-radius: 0.35rem;
-  background: #fff;
-  color: #26384b;
+  background: #172233;
+  color: #e2e8f0;
 }
 
 .message-user {
@@ -184,10 +184,10 @@ h1 {
 }
 
 .emergency-message {
-  border: 1px solid #e6aaa5;
-  border-left: 6px solid #b42318;
-  background: #fff1f0;
-  color: #681710;
+  border: 1px solid #7f1d1d;
+  border-left: 6px solid #ef4444;
+  background: #2a1215;
+  color: #fecaca;
   font-weight: 650;
 }
 
@@ -205,21 +205,21 @@ h1 {
   justify-content: center;
   padding: 0.6rem 0.95rem;
   border-radius: 0.7rem;
-  background: #a51d15;
-  box-shadow: 0 0.25rem 0.7rem rgb(165 29 21 / 18%);
+  background: #dc2626;
+  box-shadow: 0 0.25rem 0.7rem rgb(220 38 38 / 28%);
   color: #fff;
   font-weight: 750;
   text-decoration: none;
 }
 
 .emergency-actions a:hover {
-  background: #84180f;
+  background: #b91c1c;
 }
 
 .chat-form {
   padding: 1rem 1.2rem 0.9rem;
-  border-top: 1px solid #e6ebf0;
-  background: #fff;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .chat-form label {
@@ -241,9 +241,9 @@ textarea {
   min-height: 3.4rem;
   resize: vertical;
   padding: 0.8rem 0.9rem;
-  border: 1px solid #9aabba;
+  border: 1px solid #334155;
   border-radius: 0.8rem;
-  background: #fbfcfe;
+  background: #0c131d;
   color: var(--ink);
   line-height: 1.45;
   transition:
@@ -253,26 +253,26 @@ textarea {
 }
 
 textarea::placeholder {
-  color: #738297;
+  color: #64748b;
   opacity: 1;
 }
 
 textarea:focus {
   border-color: var(--primary);
-  background: #fff;
-  box-shadow: 0 0 0 3px rgb(23 107 112 / 14%);
+  background: #0f1722;
+  box-shadow: 0 0 0 3px rgb(27 138 143 / 24%);
   outline: none;
 }
 
 textarea:disabled {
-  background: #f0f3f6;
+  background: #182232;
   color: #64748b;
 }
 
 textarea:focus-visible,
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid #2076cf;
+  outline: 3px solid #38bdf8;
   outline-offset: 3px;
 }
 
@@ -310,7 +310,7 @@ button:disabled {
 .input-hint,
 .footer-note {
   margin: 0.65rem 0 0;
-  color: #58677c;
+  color: var(--muted);
   font-size: 0.82rem;
   line-height: 1.5;
 }
@@ -320,18 +320,18 @@ button:disabled {
   flex-wrap: wrap;
   gap: 0.6rem;
   padding: 0 1.2rem 1.15rem;
-  background: #fff;
+  background: var(--surface);
 }
 
 .secondary-button {
-  border-color: #c3ceda;
-  background: #fff;
-  color: #24496f;
+  border-color: #334155;
+  background: #172233;
+  color: #cbd5e1;
 }
 
 .secondary-button:hover:not(:disabled) {
-  border-color: #94a8bb;
-  background: #f4f7fa;
+  border-color: #475569;
+  background: #1e2c40;
   box-shadow: none;
 }
 
@@ -340,10 +340,10 @@ button:disabled {
   overflow: auto;
   margin: 0 1.2rem 1.2rem;
   padding: 0.9rem;
-  border: 1px solid #35445a;
+  border: 1px solid #283548;
   border-radius: 0.7rem;
-  background: #17243a;
-  color: #f4f7fb;
+  background: #080d14;
+  color: #e2e8f0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
