@@ -1,0 +1,7 @@
+# Dependencias mínimas de producción (sin PyTorch/CUDA ni herramientas de test)
+spacy==3.8.14
+rapidfuzz==3.12.2
+PyYAML==6.0.2
+pydantic==2.10.6
+fastapi==0.115.11
+uvicorn==0.34.0

@@ -6,20 +6,18 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Dependencias de compilación mínimas por si alguna arquitectura lo requiere
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    && rm -rf /var/lib/apt/lists/*
+# Dependencias ligeras de producción (sin PyTorch/CUDA) y descarga de spaCy cacheadas
+COPY requirements-prod.txt ./
+COPY scripts/descargar_modelos.py ./scripts/descargar_modelos.py
 
-COPY requirements.txt pyproject.toml README.md ./
-COPY src/ ./src/
-COPY scripts/ ./scripts/
-
-# Instalación con internet sólo durante el build de la imagen
 RUN pip install --upgrade pip && \
-    pip install -r requirements.txt && \
-    pip install --no-deps --no-build-isolation -e . && \
-    python scripts/descargar_modelos.py
+    pip install -r requirements-prod.txt && \
+    python scripts/descargar_modelos.py --solo-spacy
+
+# Código del paquete (cambios aquí no invalidan la caché de pip ni de modelos)
+COPY pyproject.toml README.md ./
+COPY src/ ./src/
+RUN pip install --no-deps --no-build-isolation -e .
 
 # Bloqueo estricto de llamadas externas en tiempo de ejecución (Regla 4)
 ENV HF_HUB_OFFLINE=1 \

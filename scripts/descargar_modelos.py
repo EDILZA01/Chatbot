@@ -83,13 +83,12 @@ def asegurar_sentence_transformer(force: bool = False) -> Path:
     return ST_LOCAL_DIR
 
 
-def verificar_carga_offline() -> dict[str, object]:
-    """Verifica que ambos modelos carguen y ejecuten inferencia sin red."""
+def verificar_carga_offline(*, incluir_semantica: bool = True) -> dict[str, object]:
+    """Verifica que los modelos locales carguen y ejecuten inferencia sin red."""
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
     import spacy
-    from sentence_transformers import SentenceTransformer
 
     if not (SPACY_LOCAL_DIR / "meta.json").exists():
         raise FileNotFoundError(
@@ -97,22 +96,10 @@ def verificar_carga_offline() -> dict[str, object]:
             "Ejecute primero `python scripts/descargar_modelos.py` con conexión."
         )
 
-    if not (ST_LOCAL_DIR / "modules.json").exists():
-        raise FileNotFoundError(
-            f"No se encontró el modelo local de Sentence-Transformers en {ST_LOCAL_DIR}. "
-            "Ejecute primero `python scripts/descargar_modelos.py` con conexión."
-        )
-
     nlp = spacy.load(SPACY_LOCAL_DIR)
     doc = nlp("Prueba sintética de verificación local sin internet.")
     if len(doc) == 0:
         raise RuntimeError("El modelo de spaCy cargó pero no tokenizó la oración de prueba.")
-
-    st_model = SentenceTransformer(str(ST_LOCAL_DIR), local_files_only=True)
-    vector = st_model.encode(["dolor en el pecho"], show_progress_bar=False)
-    dim = int(vector.shape[1])
-    if dim <= 0:
-        raise RuntimeError("El modelo Sentence-Transformers devolvió dimensión inválida.")
 
     info: dict[str, object] = {
         "verified_at_utc": datetime.now(UTC).isoformat(),
@@ -122,12 +109,29 @@ def verificar_carga_offline() -> dict[str, object]:
             "local_dir": str(SPACY_LOCAL_DIR.relative_to(ROOT_DIR)),
             "tokens_check": len(doc),
         },
-        "sentence_transformers": {
+    }
+
+    if incluir_semantica:
+        from sentence_transformers import SentenceTransformer
+
+        if not (ST_LOCAL_DIR / "modules.json").exists():
+            raise FileNotFoundError(
+                f"No se encontró el modelo local de Sentence-Transformers en {ST_LOCAL_DIR}. "
+                "Ejecute primero `python scripts/descargar_modelos.py` con conexión."
+            )
+
+        st_model = SentenceTransformer(str(ST_LOCAL_DIR), local_files_only=True)
+        vector = st_model.encode(["dolor en el pecho"], show_progress_bar=False)
+        dim = int(vector.shape[1])
+        if dim <= 0:
+            raise RuntimeError("El modelo Sentence-Transformers devolvió dimensión inválida.")
+
+        info["sentence_transformers"] = {
             "repo_id": ST_REPO_ID,
             "local_dir": str(ST_LOCAL_DIR.relative_to(ROOT_DIR)),
             "embedding_dim": dim,
-        },
-    }
+        }
+
     return info
 
 
@@ -146,18 +150,25 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Solo verifica la carga 100 %% offline sin intentar descargas.",
     )
+    parser.add_argument(
+        "--solo-spacy",
+        action="store_true",
+        help="Descarga y verifica únicamente el modelo local de spaCy (sin PyTorch/embeddings).",
+    )
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     """Punto de entrada principal del script."""
     args = parse_args(argv)
+    incluir_semantica = not args.solo_spacy
 
     if not args.verify_only:
         asegurar_spacy_modelo(force=args.force)
-        asegurar_sentence_transformer(force=args.force)
+        if incluir_semantica:
+            asegurar_sentence_transformer(force=args.force)
 
-    info = verificar_carga_offline()
+    info = verificar_carga_offline(incluir_semantica=incluir_semantica)
     MANIFEST_PATH.write_text(json.dumps(info, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"[modelos] Verificación OFFLINE exitosa. Manifiesto: {MANIFEST_PATH}")
     return 0
