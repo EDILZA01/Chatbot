@@ -374,14 +374,21 @@ class GestorDialogo:
             if consulta_local is not None:
                 return self._responder_consulta_vitalcor(consulta_local, sesion, cambios)
 
-            if (
+            hay_bandera_local = any(
+                mencion.tipo == "bandera_roja" for mencion in menciones_nuevas
+            )
+            debe_consultar_gemini = (
                 mensaje_valido
-                and not menciones_nuevas
-                and not ambiguedades_actuales
+                and not hay_bandera_local
+                and (
+                    (not menciones_nuevas and not ambiguedades_actuales)
+                    or len(mensaje_limpio.split()) >= 6
+                )
                 and self._tipo_mensaje_no_clinico(mensaje_limpio) not in {"saludo", "vacio"}
                 and self._intencion_sin_sintomas(mensaje_limpio) is None
                 and normalizado_turno not in (_RESPUESTAS_SI | _RESPUESTAS_NO | _NO_SE)
-            ):
+            )
+            if debe_consultar_gemini:
                 gemini_res = interpretar_con_gemini(
                     mensaje_limpio,
                     self._base,
@@ -393,7 +400,10 @@ class GestorDialogo:
                 )
                 if gemini_res is not None:
                     if gemini_res.menciones:
-                        menciones_nuevas = list(gemini_res.menciones)
+                        existentes = {(m.concepto, m.sujeto) for m in menciones_nuevas}
+                        for mencion_g in gemini_res.menciones:
+                            if (mencion_g.concepto, mencion_g.sujeto) not in existentes:
+                                menciones_nuevas.append(mencion_g)
                     hay_bandera_gemini = any(
                         mencion.tipo == "bandera_roja" for mencion in menciones_nuevas
                     )
@@ -1430,59 +1440,28 @@ class GestorDialogo:
     def _detectar_consulta_vitalcor_local(self, normalizado: str) -> str | None:
         if self._base.clinica_doc is None:
             return None
-        if any(
-            clave in normalizado
-            for clave in (
-                "precio",
-                "tarifa",
-                "cuanto cuesta",
-                "costo",
-                "seguro",
-                "essalud",
-                "sis",
-                "eps",
-                "cobertura",
-            )
+        if re.search(
+            r"\b(?:precio|precios|tarifa|tarifas|cuanto cuesta|costo|seguro|seguros|"
+            r"essalud|sis|eps|cobertura|coberturas)\b",
+            normalizado,
         ):
             return "tarifas_seguros"
-        if any(
-            clave in normalizado
-            for clave in (
-                "que pastilla",
-                "que medicamento",
-                "dosis",
-                "receta",
-                "interpreta mi ecg",
-                "interpretar ecg",
-                "diagnosticame",
-            )
+        if re.search(
+            r"\b(?:que pastilla|que medicamento|dosis|receta|interpreta mi ecg|"
+            r"interpretar ecg|diagnosticame)\b",
+            normalizado,
         ):
             return "medicamentos_diagnostico"
-        if any(
-            clave in normalizado
-            for clave in (
-                "horario",
-                "donde queda",
-                "direccion",
-                "ubicacion",
-                "telefono",
-                "whatsapp",
-                "sacar cita",
-                "requisitos para cita",
-            )
+        if re.search(
+            r"\b(?:horario|horarios|donde queda|direccion|ubicacion|telefono|"
+            r"telefonos|whatsapp|sacar cita|requisitos para cita)\b",
+            normalizado,
         ):
             return "horarios_ubicacion"
-        if any(
-            clave in normalizado
-            for clave in (
-                "que servicios",
-                "especialidades tienen",
-                "hacen ecocardiograma",
-                "hacen electrocardiograma",
-                "hacen holter",
-                "hacen mapa",
-                "que examenes",
-            )
+        if re.search(
+            r"\b(?:que servicios|especialidades tienen|hacen ecocardiograma|"
+            r"hacen electrocardiograma|hacen holter|hacen mapa|que examenes)\b",
+            normalizado,
         ):
             return "servicios_examenes"
         return None

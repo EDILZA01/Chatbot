@@ -125,6 +125,11 @@ banderas_rojas:
       - "estoy sangrando"
       - "sangrando mucho"
       - "sangro mucho"
+      - "sangre de la boca"
+      - "saliendo sangre de la boca"
+      - "sangre por la boca"
+      - "botando sangre"
+      - "saliendo sangre"
     variantes_errores:
       - "bomito con sangre"
       - "vomito con sangrre"
