@@ -1,0 +1,46 @@
+version: "1.0"
+
+sistema:
+  nombre: "Asistente Preliminar de Orientación y Triaje Clínico (PLN)"
+  idioma: "es-PE"
+  semilla_global: 42
+  modo_offline_obligatorio: true
+  guardar_texto_usuario_en_logs: false
+
+modelos_locales:
+  spacy_dir: "models/es_core_news_md"
+  sentence_transformer_dir: "models/paraphrase-multilingual-MiniLM-L12-v2"
+  habilitar_apoyo_semantico: true
+
+umbrales:
+  fuzzy_similitud_minima: 84.0
+  fuzzy_longitud_minima_token: 4
+  semantico_similitud_minima: 0.78
+  confianza_bandera_roja_default: 0.70
+  riesgo_acumulado_alerta_moderada: 0.75
+  escalar_ante_incertidumbre: true
+
+conversacion:
+  max_turnos: 8
+  max_intentos_aclaracion: 2
+  longitud_maxima_mensaje_caracteres: 1200
+
+telefonos_emergencia:
+  pais: "Perú"
+  samu:
+    numero: "106"
+    nombre: "SAMU (Atención Médica de Urgencia)"
+  bomberos:
+    numero: "116"
+    nombre: "Cuerpo General de Bomberos Voluntarios del Perú"
+  minsa_salud:
+    numero: "113"
+    nombre: "Línea 113 Salud MINSA (Opción 5 para Salud Mental)"
+  policia:
+    numero: "105"
+    nombre: "Central de Emergencias Policía Nacional del Perú"
+
+depuracion:
+  incluir_traza_reglas_en_respuesta: false
+  registrar_metricas_latencia: true
+  nivel_log: "INFO"

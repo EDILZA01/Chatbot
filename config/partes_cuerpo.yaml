@@ -1,0 +1,234 @@
+version: "1.0"
+
+partes_cuerpo:
+  - id: torax_pecho
+    nombre: "Tórax y pecho"
+    snomed_code: "51185008"
+    sinonimos_coloquiales:
+      - "pecho"
+      - "tórax"
+      - "torax"
+      - "pechito"
+      - "pechi"
+      - "pexo"
+      - "adentro del pecho"
+      - "centro del pecho"
+      - "costillas del pecho"
+    banderas_rojas_relacionadas:
+      - BR_01_DOLOR_TORACICO
+      - BR_02_DISNEA_AGUDA
+
+  - id: corazon
+    nombre: "Corazón y región precordial"
+    snomed_code: "80891009"
+    sinonimos_coloquiales:
+      - "corazón"
+      - "corazon"
+      - "corason"
+      - "corazoncito"
+      - "lado del corazón"
+      - "adentro del corazón"
+    banderas_rojas_relacionadas:
+      - BR_01_DOLOR_TORACICO
+
+  - id: pulmones_vias_bajas
+    nombre: "Pulmones y vías respiratorias bajas"
+    snomed_code: "39607008"
+    sinonimos_coloquiales:
+      - "pulmones"
+      - "pulmón"
+      - "pulmon"
+      - "bronquios"
+      - "aire"
+      - "respiración"
+      - "respiracion"
+    banderas_rojas_relacionadas:
+      - BR_02_DISNEA_AGUDA
+      - BR_04_SANGRADO_GRAVE
+
+  - id: cabeza
+    nombre: "Cabeza y cráneo"
+    snomed_code: "69536005"
+    sinonimos_coloquiales:
+      - "cabeza"
+      - "cavesa"
+      - "cabesa"
+      - "sien"
+      - "sienes"
+      - "frente"
+      - "cerebro"
+    banderas_rojas_relacionadas:
+      - BR_03_PERDIDA_CONCIENCIA
+      - BR_05_CONVULSIONES
+      - BR_06_SIGNOS_ACV
+      - BR_08_CONFUSION_SUBITA
+
+  - id: rostro_labios
+    nombre: "Rostro, cara y labios"
+    snomed_code: "89545001"
+    sinonimos_coloquiales:
+      - "cara"
+      - "rostro"
+      - "labios"
+      - "lavios"
+      - "boca"
+      - "voca"
+      - "lengua"
+      - "cachete"
+    banderas_rojas_relacionadas:
+      - BR_06_SIGNOS_ACV
+      - BR_07_ANAFILAXIA
+
+  - id: ojos
+    nombre: "Ojos y párpados"
+    snomed_code: "81745001"
+    sinonimos_coloquiales:
+      - "ojo"
+      - "ojos"
+      - "vista"
+      - "párpados"
+      - "parpados"
+    banderas_rojas_relacionadas:
+      - BR_06_SIGNOS_ACV
+
+  - id: oidos
+    nombre: "Oídos"
+    snomed_code: "117590005"
+    sinonimos_coloquiales:
+      - "oído"
+      - "oido"
+      - "oídos"
+      - "oidos"
+      - "oreja"
+      - "orejas"
+    banderas_rojas_relacionadas: []
+
+  - id: nariz
+    nombre: "Nariz y fosas nasales"
+    snomed_code: "45206002"
+    sinonimos_coloquiales:
+      - "nariz"
+      - "naris"
+      - "fosas nasales"
+      - "tabique"
+    banderas_rojas_relacionadas:
+      - BR_04_SANGRADO_GRAVE
+
+  - id: garganta_faringe
+    nombre: "Garganta y faringe"
+    snomed_code: "49928004"
+    sinonimos_coloquiales:
+      - "garganta"
+      - "amígdalas"
+      - "amigdalas"
+      - "faringe"
+      - "anginas"
+    banderas_rojas_relacionadas:
+      - BR_07_ANAFILAXIA
+
+  - id: cuello
+    nombre: "Cuello y nuca"
+    snomed_code: "45048000"
+    sinonimos_coloquiales:
+      - "cuello"
+      - "cueyo"
+      - "nuca"
+      - "cogote"
+      - "cervical"
+    banderas_rojas_relacionadas:
+      - BR_10_MENINGISMO
+
+  - id: abdomen_estomago
+    nombre: "Abdomen y estómago"
+    snomed_code: "818983003"
+    sinonimos_coloquiales:
+      - "abdomen"
+      - "estómago"
+      - "estomago"
+      - "barriga"
+      - "varriga"
+      - "panza"
+      - "vientre"
+      - "boca del estómago"
+    banderas_rojas_relacionadas:
+      - BR_04_SANGRADO_GRAVE
+      - BR_09_ABDOMEN_AGUDO
+      - BR_12_INTOXICACION_AGUDA
+
+  - id: espalda_lumbar
+    nombre: "Espalda y región lumbar"
+    snomed_code: "77568009"
+    sinonimos_coloquiales:
+      - "espalda"
+      - "cintura"
+      - "lumbar"
+      - "rabadilla"
+      - "columna"
+    banderas_rojas_relacionadas: []
+
+  - id: extremidades
+    nombre: "Brazos, manos, piernas y pies"
+    snomed_code: "66019005"
+    sinonimos_coloquiales:
+      - "brazo"
+      - "brazos"
+      - "pierna"
+      - "piernas"
+      - "rodilla"
+      - "mano"
+      - "pie"
+      - "articulaciones"
+      - "hombro"
+    banderas_rojas_relacionadas:
+      - BR_06_SIGNOS_ACV
+
+  - id: piel
+    nombre: "Piel y tejido cutáneo"
+    snomed_code: "39937001"
+    sinonimos_coloquiales:
+      - "piel"
+      - "cutis"
+      - "cuerpo externo"
+      - "cuero cabelludo"
+    banderas_rojas_relacionadas:
+      - BR_07_ANAFILAXIA
+      - BR_13_FIEBRE_PETEQUIAS
+
+  - id: vias_urinarias
+    nombre: "Vías urinarias"
+    snomed_code: "21514008"
+    sinonimos_coloquiales:
+      - "orina"
+      - "vejiga"
+      - "vías urinarias"
+      - "al orinar"
+      - "pichi"
+    banderas_rojas_relacionadas: []
+
+  - id: cuerpo_general
+    nombre: "Estado general sistémico"
+    snomed_code: "38266002"
+    sinonimos_coloquiales:
+      - "todo el cuerpo"
+      - "cuerpo"
+      - "cuerp"
+      - "organismo"
+      - "estado general"
+    banderas_rojas_relacionadas:
+      - BR_03_PERDIDA_CONCIENCIA
+      - BR_05_CONVULSIONES
+      - BR_12_INTOXICACION_AGUDA
+      - BR_13_FIEBRE_PETEQUIAS
+
+  - id: mente_estado_animo
+    nombre: "Esfera mental y emocional"
+    snomed_code: "384821006"
+    sinonimos_coloquiales:
+      - "mente"
+      - "ánimo"
+      - "animo"
+      - "nervios"
+      - "emociones"
+    banderas_rojas_relacionadas:
+      - BR_08_CONFUSION_SUBITA
+      - BR_11_CRISIS_SALUD_MENTAL

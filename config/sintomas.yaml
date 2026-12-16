@@ -1,0 +1,553 @@
+version: "1.0"
+
+sintomas:
+  - id: SINT_01_FIEBRE
+    nombre: "Fiebre o sensación febril"
+    snomed_code: "386661006"
+    sinonimos:
+      - "fiebre"
+      - "pirexia"
+      - "temperatura elevada"
+      - "febrícula"
+    coloquialismos:
+      - "calentura"
+      - "ardiendo en calentura"
+      - "cuerpo caliente con temperatura"
+    errores_comunes:
+      - "fievre"
+      - "fiebrecita"
+      - "tenperatura alta"
+    parte_cuerpo: cuerpo_general
+    especialidad_sugerida: "Medicina General"
+    peso_riesgo: 0.35
+
+  - id: SINT_02_CEFALEA_LEVE
+    nombre: "Dolor de cabeza habitual"
+    snomed_code: "25064002"
+    sinonimos:
+      - "cefalea"
+      - "dolor de cabeza"
+      - "jaqueca leve"
+      - "cefalea tensional"
+    coloquialismos:
+      - "me duele la cabeza"
+      - "cabeza pesada"
+      - "dolor en la frente"
+    errores_comunes:
+      - "dolor de cavesa"
+      - "dolor de cabesa"
+      - "sefalea"
+    parte_cuerpo: cabeza
+    especialidad_sugerida: "Medicina General"
+    peso_riesgo: 0.25
+
+  - id: SINT_03_TOS
+    nombre: "Tos seca o productiva simple"
+    snomed_code: "49727002"
+    sinonimos:
+      - "tos"
+      - "tos seca"
+      - "tos con flema clara"
+    coloquialismos:
+      - "tosidera"
+      - "carraspera con tos"
+      - "tosiendo seguido"
+    errores_comunes:
+      - "toz"
+      - "toz seca"
+      - "tos con flemas"
+    parte_cuerpo: pulmones_vias_bajas
+    especialidad_sugerida: "Medicina General"
+    peso_riesgo: 0.20
+
+  - id: SINT_04_ODINOFAGIA
+    nombre: "Dolor o irritación de garganta"
+    snomed_code: "162397003"
+    sinonimos:
+      - "odinofagia"
+      - "dolor de garganta"
+      - "faringitis leve"
+    coloquialismos:
+      - "me hinca la garganta"
+      - "ardor al pasar saliva"
+      - "anginas inflamadas"
+    errores_comunes:
+      - "dolor de gargant"
+      - "ardor de jarganta"
+      - "me inca la garganta"
+    parte_cuerpo: garganta_faringe
+    especialidad_sugerida: "Medicina General / Otorrinolaringología"
+    peso_riesgo: 0.20
+
+  - id: SINT_05_CONGESTION_NASAL
+    nombre: "Congestión o secreción nasal"
+    snomed_code: "68235000"
+    sinonimos:
+      - "congestión nasal"
+      - "rinorrea acuosa"
+      - "obstrucción nasal"
+    coloquialismos:
+      - "romadizo"
+      - "nariz tapada"
+      - "chorreo de mocos"
+    errores_comunes:
+      - "naris tapada"
+      - "congestion nazal"
+      - "romadisio"
+    parte_cuerpo: nariz
+    especialidad_sugerida: "Medicina General"
+    peso_riesgo: 0.10
+
+  - id: SINT_06_ESTORNUDOS
+    nombre: "Estornudos frecuentes"
+    snomed_code: "76067001"
+    sinonimos:
+      - "estornudos"
+      - "salvas de estornudos"
+    coloquialismos:
+      - "estornudadera"
+      - "estornudando a cada rato"
+    errores_comunes:
+      - "estornudoz"
+      - "extornudos"
+    parte_cuerpo: nariz
+    especialidad_sugerida: "Medicina General"
+    peso_riesgo: 0.10
+
+  - id: SINT_07_DISFONIA
+    nombre: "Ronquera o alteración leve de la voz"
+    snomed_code: "50219008"
+    sinonimos:
+      - "disfonía"
+      - "ronquera"
+      - "voz apagada"
+    coloquialismos:
+      - "estoy ronco"
+      - "se me fue la voz por resfrío"
+      - "gallo en la voz"
+    errores_comunes:
+      - "ronkera"
+      - "disfonia"
+      - "estoy rronco"
+    parte_cuerpo: garganta_faringe
+    especialidad_sugerida: "Otorrinolaringología"
+    peso_riesgo: 0.15
+
+  - id: SINT_08_OTALGIA
+    nombre: "Dolor de oído"
+    snomed_code: "16001004"
+    sinonimos:
+      - "otalgia"
+      - "dolor de oído"
+      - "molestia ótica"
+    coloquialismos:
+      - "me hinca el oído"
+      - "punzada en la oreja"
+      - "dolor adentro de la oreja"
+    errores_comunes:
+      - "dolor de oido"
+      - "me duele el hoido"
+      - "otaljia"
+    parte_cuerpo: oidos
+    especialidad_sugerida: "Otorrinolaringología"
+    peso_riesgo: 0.25
+
+  - id: SINT_09_ZUMBIDO_OIDO
+    nombre: "Zumbido o sensación de oído tapado"
+    snomed_code: "60862001"
+    sinonimos:
+      - "acúfenos"
+      - "tinnitus"
+      - "plenitud ótica"
+    coloquialismos:
+      - "zumbido en el oído"
+      - "oído tapado"
+      - "me silba la oreja"
+    errores_comunes:
+      - "sumbido de oido"
+      - "oido tapao"
+      - "tinitus"
+    parte_cuerpo: oidos
+    especialidad_sugerida: "Otorrinolaringología"
+    peso_riesgo: 0.15
+
+  - id: SINT_10_IRRITACION_OCULAR
+    nombre: "Enrojecimiento o irritación ocular"
+    snomed_code: "75705005"
+    sinonimos:
+      - "hiperemia conjuntival"
+      - "irritación ocular"
+      - "lagrimeo leve"
+    coloquialismos:
+      - "ojos rojos"
+      - "ardor en los ojos"
+      - "lagañas en la vista"
+    errores_comunes:
+      - "ardor de hojos"
+      - "ojos rrojos"
+      - "laganas"
+    parte_cuerpo: ojos
+    especialidad_sugerida: "Oftalmología"
+    peso_riesgo: 0.15
+
+  - id: SINT_11_NAUSEAS
+    nombre: "Náuseas o sensación de estómago revuelto"
+    snomed_code: "422587007"
+    sinonimos:
+      - "náuseas"
+      - "asco digestivo"
+    coloquialismos:
+      - "ganas de arrojar"
+      - "estómago revuelto"
+      - "asco a la comida"
+    errores_comunes:
+      - "nauceas"
+      - "nauseas"
+      - "ganas de arojar"
+    parte_cuerpo: abdomen_estomago
+    especialidad_sugerida: "Medicina General / Gastroenterología"
+    peso_riesgo: 0.25
+
+  - id: SINT_12_VOMITO_SIMPLE
+    nombre: "Vómito alimentario ocasional sin sangre"
+    snomed_code: "422400008"
+    sinonimos:
+      - "emesis alimentaria"
+      - "vómito de alimentos"
+    coloquialismos:
+      - "arrojar la comida"
+      - "arrojé lo que almorcé"
+      - "devolví la comida"
+    errores_comunes:
+      - "bomito de comida"
+      - "vomite lo que comi"
+      - "arroje la comida"
+    parte_cuerpo: abdomen_estomago
+    especialidad_sugerida: "Medicina General / Gastroenterología"
+    peso_riesgo: 0.35
+
+  - id: SINT_13_DIARREA
+    nombre: "Diarrea aguda sin sangrado"
+    snomed_code: "62315008"
+    sinonimos:
+      - "diarrea"
+      - "deposiciones líquidas"
+    coloquialismos:
+      - "flojo del estómago"
+      - "estómago suelto"
+      - "corredera de barriga"
+    errores_comunes:
+      - "diarea"
+      - "diarrrea"
+      - "estomago flojo"
+    parte_cuerpo: abdomen_estomago
+    especialidad_sugerida: "Medicina General / Gastroenterología"
+    peso_riesgo: 0.30
+
+  - id: SINT_14_ESTRENIMIENTO
+    nombre: "Estreñimiento o dificultad evacuatoria"
+    snomed_code: "14760008"
+    sinonimos:
+      - "estreñimiento"
+      - "constipación intestinal"
+    coloquialismos:
+      - "no puedo ir al baño"
+      - "estoy estreñido"
+      - "deposiciones duras"
+    errores_comunes:
+      - "estrenimiento"
+      - "extreñimiento"
+      - "estrenido"
+    parte_cuerpo: abdomen_estomago
+    especialidad_sugerida: "Gastroenterología"
+    peso_riesgo: 0.15
+
+  - id: SINT_15_DISPEPSIA
+    nombre: "Indigestión o pesadez estomacal"
+    snomed_code: "162031009"
+    sinonimos:
+      - "dispepsia"
+      - "indigestión"
+      - "plenitud postprandial"
+    coloquialismos:
+      - "empacho"
+      - "barriga llena y pesada"
+      - "me cayó pesada la comida"
+    errores_comunes:
+      - "indijestion"
+      - "enpacho"
+      - "dispepcia"
+    parte_cuerpo: abdomen_estomago
+    especialidad_sugerida: "Gastroenterología"
+    peso_riesgo: 0.15
+
+  - id: SINT_16_PIROSIS
+    nombre: "Acidez estomacal o reflujo"
+    snomed_code: "16331000"
+    sinonimos:
+      - "pirosis"
+      - "reflujo gastroesofágico"
+      - "acidez gástrica"
+    coloquialismos:
+      - "vinagrera"
+      - "ardor en la boca del estómago"
+      - "agruras"
+    errores_comunes:
+      - "asides estomacal"
+      - "acides"
+      - "binagrera"
+    parte_cuerpo: abdomen_estomago
+    especialidad_sugerida: "Gastroenterología"
+    peso_riesgo: 0.20
+
+  - id: SINT_17_COLICO_ABDOMINAL_LEVE
+    nombre: "Cólico o dolor abdominal leve"
+    snomed_code: "9991008"
+    sinonimos:
+      - "cólico intestinal leve"
+      - "meteorismo doloroso"
+    coloquialismos:
+      - "retortijones"
+      - "dolorcito de barriga"
+      - "gases en la panza"
+    errores_comunes:
+      - "colico de gases"
+      - "retortijon de panza"
+      - "dolorsito de barriga"
+    parte_cuerpo: abdomen_estomago
+    especialidad_sugerida: "Medicina General"
+    peso_riesgo: 0.25
+
+  - id: SINT_18_LUMBALGIA
+    nombre: "Dolor lumbar o de espalda baja"
+    snomed_code: "279039007"
+    sinonimos:
+      - "lumbalgia"
+      - "dolor lumbar"
+      - "lumbago mecánico"
+    coloquialismos:
+      - "dolor de cintura"
+      - "me duele la rabadilla"
+      - "dolor de espalda baja"
+    errores_comunes:
+      - "dolor de espalda vaja"
+      - "lumbaljia"
+      - "dolor de sintura"
+    parte_cuerpo: espalda_lumbar
+    especialidad_sugerida: "Medicina Física / Traumatología"
+    peso_riesgo: 0.20
+
+  - id: SINT_19_CERVICALGIA_MECANICA
+    nombre: "Contractura muscular de cuello sin fiebre"
+    snomed_code: "81680005"
+    sinonimos:
+      - "cervicalgia mecánica"
+      - "tortícolis muscular"
+    coloquialismos:
+      - "aire en el cuello"
+      - "contractura en el cogote"
+      - "dormí chueco y me duele el cuello"
+    errores_comunes:
+      - "torticolis"
+      - "dolor de cueyo por dormir mal"
+      - "servicalgia"
+    parte_cuerpo: cuello
+    especialidad_sugerida: "Medicina Física / Traumatología"
+    peso_riesgo: 0.20
+
+  - id: SINT_20_MIALGIAS
+    nombre: "Dolor muscular generalizado"
+    snomed_code: "68962001"
+    sinonimos:
+      - "mialgias"
+      - "dolor muscular"
+    coloquialismos:
+      - "malestar del cuerpo"
+      - "cuerpo molido"
+      - "cuerpo cortado"
+    errores_comunes:
+      - "dolor de musculos"
+      - "mialjia"
+      - "malestar de cuerpo"
+    parte_cuerpo: cuerpo_general
+    especialidad_sugerida: "Medicina General"
+    peso_riesgo: 0.20
+
+  - id: SINT_21_ARTRALGIAS
+    nombre: "Dolor en las articulaciones"
+    snomed_code: "57676002"
+    sinonimos:
+      - "artralgias"
+      - "dolor articular"
+    coloquialismos:
+      - "me duelen las coyunturas"
+      - "dolor de rodillas"
+      - "me hincan los huesos con el frío"
+    errores_comunes:
+      - "dolor en las articulasiones"
+      - "artraljia"
+      - "dolor de rodia"
+    parte_cuerpo: extremidades
+    especialidad_sugerida: "Reumatología / Traumatología"
+    peso_riesgo: 0.20
+
+  - id: SINT_22_ASTENIA
+    nombre: "Cansancio o agotamiento físico"
+    snomed_code: "84229001"
+    sinonimos:
+      - "astenia"
+      - "agotamiento físico"
+      - "decaimiento"
+    coloquialismos:
+      - "fatiga por cansancio"
+      - "desgano del cuerpo"
+      - "estoy sin energías"
+    errores_comunes:
+      - "cansansio"
+      - "decaido"
+      - "agotamiento fisico"
+    parte_cuerpo: cuerpo_general
+    especialidad_sugerida: "Medicina General"
+    peso_riesgo: 0.20
+
+  - id: SINT_23_ESCALOFRIOS
+    nombre: "Escalofríos o destemplanza"
+    snomed_code: "43724002"
+    sinonimos:
+      - "escalofríos"
+      - "sensación destemplada"
+    coloquialismos:
+      - "destemplanza"
+      - "tiritona de frío"
+      - "frío adentro de los huesos"
+    errores_comunes:
+      - "escalofrios"
+      - "escalofrio"
+      - "destenplanza"
+    parte_cuerpo: cuerpo_general
+    especialidad_sugerida: "Medicina General"
+    peso_riesgo: 0.25
+
+  - id: SINT_24_SOROCHE_LEVE
+    nombre: "Mal de altura leve sin dificultad respiratoria"
+    snomed_code: "284521006"
+    sinonimos:
+      - "mal agudo de montaña leve"
+      - "mal de altura leve"
+    coloquialismos:
+      - "soroche"
+      - "soroche leve"
+      - "me chocó la altura un poco"
+    errores_comunes:
+      - "soroxe"
+      - "zoroche"
+      - "mal de haltura"
+    parte_cuerpo: cabeza
+    especialidad_sugerida: "Medicina General"
+    peso_riesgo: 0.30
+
+  - id: SINT_25_MAREO_LEVE
+    nombre: "Mareo leve o pasajero"
+    snomed_code: "404640003"
+    sinonimos:
+      - "mareo leve"
+      - "vértigo posicional leve"
+    coloquialismos:
+      - "cabeza volada un ratito"
+      - "mareíto al pararme"
+      - "se me mueve un poco el piso"
+    errores_comunes:
+      - "mareito"
+      - "bertigo leve"
+      - "mareado un poco"
+    parte_cuerpo: cabeza
+    especialidad_sugerida: "Medicina General / Neurología"
+    peso_riesgo: 0.25
+
+  - id: SINT_26_PRURITO_CUTANEO
+    nombre: "Picazón o sarpullido leve en la piel"
+    snomed_code: "418290006"
+    sinonimos:
+      - "prurito cutáneo"
+      - "urticaria localizada leve"
+    coloquialismos:
+      - "comezón en la piel"
+      - "sarpullido que pica"
+      - "ronchitas leves en el brazo"
+    errores_comunes:
+      - "picason en la piel"
+      - "comeson"
+      - "salpullido que pica"
+    parte_cuerpo: piel
+    especialidad_sugerida: "Dermatología"
+    peso_riesgo: 0.15
+
+  - id: SINT_27_ACNE_DERMATITIS
+    nombre: "Brote de acné o resequedad cutánea"
+    snomed_code: "11381005"
+    sinonimos:
+      - "dermatitis leve"
+      - "acné vulgar"
+    coloquialismos:
+      - "granitos en la cara"
+      - "piel reseca y pelándose"
+      - "espinillas inflamadas"
+    errores_comunes:
+      - "agne"
+      - "piel rreseca"
+      - "espinollas"
+    parte_cuerpo: piel
+    especialidad_sugerida: "Dermatología"
+    peso_riesgo: 0.10
+
+  - id: SINT_28_DISURIA
+    nombre: "Ardor o molestia al orinar"
+    snomed_code: "49650001"
+    sinonimos:
+      - "disuria"
+      - "ardor miccional"
+    coloquialismos:
+      - "ardor al orinar"
+      - "mal de orín"
+      - "me quema al hacer pichi"
+    errores_comunes:
+      - "ardor al horinar"
+      - "mal de orin"
+      - "me arde al orinar"
+    parte_cuerpo: vias_urinarias
+    especialidad_sugerida: "Medicina General / Urología"
+    peso_riesgo: 0.30
+
+  - id: SINT_29_POLAQUIURIA
+    nombre: "Aumento en la frecuencia para orinar"
+    snomed_code: "162116003"
+    sinonimos:
+      - "polaquiuria"
+      - "frecuencia miccional aumentada"
+    coloquialismos:
+      - "orino a cada rato poquito"
+      - "ganas seguidas de hacer pichi"
+    errores_comunes:
+      - "orinar a cada rrato"
+      - "polakiuria"
+    parte_cuerpo: vias_urinarias
+    especialidad_sugerida: "Medicina General / Urología"
+    peso_riesgo: 0.20
+
+  - id: SINT_30_INSOMNIO_ESTRES
+    nombre: "Dificultad para dormir o tensión nerviosa leve"
+    snomed_code: "193462001"
+    sinonimos:
+      - "insomnio conciliatorio"
+      - "estrés emocional leve"
+    coloquialismos:
+      - "no puedo pegar el ojo de noche"
+      - "chucaque y nervios leves"
+      - "desvelo por preocupación"
+    errores_comunes:
+      - "insonmio"
+      - "estrez"
+      - "no puedo dormir vien"
+    parte_cuerpo: mente_estado_animo
+    especialidad_sugerida: "Medicina General / Psicología"
+    peso_riesgo: 0.15

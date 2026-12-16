@@ -1,0 +1,74 @@
+version: "1.0"
+
+avisos_legales:
+  inicio_conversacion: >-
+    AVISO IMPORTANTE: Soy un asistente automatizado de ORIENTACIÓN PRELIMINAR y
+    NO realizo diagnósticos médicos ni reemplazo a un profesional de la salud.
+    Si presentas una emergencia vital, llama de inmediato al {tel_samu} (SAMU)
+    o al {tel_bomberos} (Bomberos), o acude al centro de emergencias más cercano.
+  recordatorio_alerta: >-
+    Recuerda: esta es una orientación preliminar automatizada basada en reglas de
+    seguridad clínica y NO constituye un diagnóstico médico.
+
+plantillas_nivel:
+  EMERGENCIA:
+    titulo: "ALERTA DE EMERGENCIA — ATENCIÓN MÉDICA INMEDIATA"
+    cuerpo: >-
+      Por los signos descritos ({motivos_detectados}), tu situación requiere
+      evaluación médica presencial de EMERGENCIA AHORA MISMO.
+      Comunícate de inmediato al {tel_samu} (SAMU) o al {tel_bomberos} (Bomberos),
+      o acude acompañado al servicio de emergencias hospitalario más cercano.
+      No conduzcas por tu cuenta.
+    cierre: "{recordatorio_alerta}"
+
+  EMERGENCIA_SALUD_MENTAL:
+    titulo: "ALERTA PRIORITARIA DE APOYO Y EMERGENCIA EN SALUD MENTAL"
+    cuerpo: >-
+      Lo que estás pasando es importante y no tienes que afrontarlo a solas.
+      Por tu seguridad inmediata, comunícate ahora mismo con la Línea {tel_minsa}
+      (opción 5 — Salud Mental MINSA, gratuita 24 horas), al {tel_samu} (SAMU)
+      o acude al servicio de emergencia más cercano acompañado de alguien de confianza.
+    cierre: "{recordatorio_alerta}"
+
+  EMERGENCIA_POR_PRUDENCIA:
+    titulo: "ORIENTACIÓN DE SEGURIDAD — RECOMENDACIÓN DE EVALUACIÓN URGENTE"
+    cuerpo: >-
+      Detecté menciones potencialmente asociadas a signos de alarma ({motivos_detectados})
+      con ambigüedad que no puedo descartar con total certeza. Aplicando el principio de
+      prudencia, te recomiendo acudir a evaluación médica de urgencia o comunicarte al
+      {tel_samu} (SAMU) / {tel_minsa} (orientación MINSA) de inmediato.
+    cierre: "{recordatorio_alerta}"
+
+  NO_EMERGENCIA:
+    titulo: "ORIENTACIÓN PRELIMINAR — CONSULTA AMBULATORIA (NO EMERGENCIA APARENTE)"
+    cuerpo: >-
+      Con la información brindada hasta ahora ({sintomas_detectados}), no identifico
+      signos inmediatos de emergencia vital, aunque sí molestias que ameritan valoración
+      oportuna en {especialidad_sugerida}. Si los síntomas empeoran bruscamente o aparece
+      falta de aire, dolor en el pecho, desmayo o sangrado abundante, acude a Emergencias
+      o llama al {tel_samu}.
+    cierre: "{recordatorio_alerta}"
+
+situaciones_conversacionales:
+  saludo_inicial: >-
+    {aviso_inicio}
+
+    Cuéntame con tus propias palabras qué molestias sientes hoy, desde cuándo empezaron
+    y qué tan intensas son.
+  confirmacion_bandera_roja: >-
+    Para orientarte con total seguridad necesito confirmar un punto clave:
+    ¿presentas en este momento {descripcion_bandera}? Responde Sí o No, o descríbelo brevemente.
+  aclaracion_ambiguedad: >-
+    Mencionaste "{fragmento_normalizado}", pero quiero estar seguro de haberte entendido bien:
+    ¿esa molestia la sientes actualmente o no la tienes?
+  consulta_tercero: >-
+    Entiendo que consultas por otra persona ({referencia_tercero}). Las mismas señales de
+    alarma aplican para ella: ¿está consciente y respirando con normalidad en este momento?
+  mensaje_vacio_o_ilegible: >-
+    No logré identificar síntomas claros en tu mensaje (intento {intento_actual} de {max_intentos}).
+    Por favor escríbeme qué molestia física o síntoma presentas (por ejemplo: fiebre, dolor en alguna parte).
+  limite_turnos_alcanzado: >-
+    Hemos alcanzado el límite de turnos de orientación preliminar. Por seguridad, si persiste
+    cualquier molestia importante comunícate a la Línea {tel_minsa} (Salud MINSA) o acude a
+    un establecimiento de salud; ante signos graves llama al {tel_samu} (SAMU).
+    {recordatorio_alerta}

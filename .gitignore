@@ -1,0 +1,31 @@
+# Entornos virtuales y cachés de Python
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Herramientas de test y calidad
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Modelos pesados descargados localmente (se regeneran con scripts/descargar_modelos.py)
+models/*
+!models/.gitkeep
+
+# Variables de entorno y archivos del sistema
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Logs (prohibido guardar PII, además no se versionan)
+*.log
+logs/

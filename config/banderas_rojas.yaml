@@ -1,0 +1,362 @@
+version: "1.0"
+nota_academica: >-
+  Simplificación académica para orientación preliminar de triaje en curso universitario de PLN.
+  No constituye guía clínica diagnóstica ni reemplaza protocolos hospitalarios oficiales.
+
+banderas_rojas:
+  - id: BR_01_DOLOR_TORACICO
+    nombre: "Dolor o molestia torácica y cardíaca"
+    snomed_code: "29857009"
+    terminos:
+      - "dolor torácico"
+      - "dolor en el pecho"
+      - "opresión torácica"
+      - "dolor precordial"
+      - "punzada en el corazón"
+      - "presión en el pecho"
+    expresiones_coloquiales:
+      - "me hinca el pecho"
+      - "me hinca el corazón"
+      - "me aprieta el pecho"
+      - "dolor adentro del pecho"
+      - "me duele adentro del corazón"
+      - "peso fuerte en el pechito"
+      - "dolor en el lado del corazón"
+      - "siento una plancha en el pecho"
+    variantes_errores:
+      - "me duele el pechi"
+      - "dolor en el pechi"
+      - "dolor en el corason"
+      - "me inca el pecho"
+      - "opresion en el pecho"
+      - "punsada en el corazon"
+    descriptores_asociados:
+      - "opresivo"
+      - "adentro"
+      - "irradia al brazo izquierdo"
+      - "irradia a la mandíbula"
+      - "sudor frío"
+    confianza_minima: 0.70
+    requiere_confirmacion: false
+
+  - id: BR_02_DISNEA_AGUDA
+    nombre: "Dificultad respiratoria intensa o súbita"
+    snomed_code: "267036007"
+    terminos:
+      - "dificultad respiratoria intensa"
+      - "disnea aguda"
+      - "disnea súbita"
+      - "insuficiencia respiratoria aguda"
+      - "falta de aire severa"
+      - "sensación de asfixia"
+    expresiones_coloquiales:
+      - "me ahogo"
+      - "se me cierra el pecho"
+      - "no me entra el aire"
+      - "me falta demasiado el aire"
+      - "fatiga fuerte que no me deja respirar"
+      - "soroche muy fuerte con ahogo"
+      - "boqueo por aire"
+    variantes_errores:
+      - "no puedo rrespirar"
+      - "me falta mucho el haire"
+      - "me aogo"
+      - "respirasion muy cortada"
+      - "dificulta intensa para respirar"
+    descriptores_asociados:
+      - "súbita"
+      - "en reposo"
+      - "labios morados"
+      - "al hablar se corta"
+    confianza_minima: 0.70
+    requiere_confirmacion: false
+
+  - id: BR_03_PERDIDA_CONCIENCIA
+    nombre: "Pérdida de conciencia o desmayo"
+    snomed_code: "271594007"
+    terminos:
+      - "pérdida de conciencia"
+      - "síncope"
+      - "desmayo súbito"
+      - "estado de inconsciencia"
+      - "colapso con pérdida de conocimiento"
+    expresiones_coloquiales:
+      - "se quedó privado"
+      - "quedó privada"
+      - "se desmayó de golpe"
+      - "perdió el conocimiento"
+      - "no despierta ni responde"
+      - "se desplomó al piso"
+    variantes_errores:
+      - "desmallo"
+      - "se desmayo de repente"
+      - "perdida de consiencia"
+      - "quedo inconciente"
+      - "sincope"
+    descriptores_asociados:
+      - "no reacciona"
+      - "caída brusca"
+      - "mirada perdida sin respuesta"
+    confianza_minima: 0.75
+    requiere_confirmacion: false
+
+  - id: BR_04_SANGRADO_GRAVE
+    nombre: "Sangrado abundante o vómito con sangre"
+    snomed_code: "131148009"
+    terminos:
+      - "hemorragia abundante"
+      - "sangrado incontrolable"
+      - "hematemesis"
+      - "vómito con sangre"
+      - "hemoptisis abundante"
+      - "melena abundante"
+    expresiones_coloquiales:
+      - "está arrojando sangre"
+      - "arrojé sangre roja"
+      - "bota mucha sangre"
+      - "no le para la sangre"
+      - "escupe bastante sangre"
+      - "sangra a chorros"
+    variantes_errores:
+      - "bomito con sangre"
+      - "vomito con sangrre"
+      - "sangrado avundante"
+      - "arrojando sangre"
+      - "hemorrajia fuerte"
+    descriptores_asociados:
+      - "abundante"
+      - "coágulos grandes"
+      - "no se detiene"
+      - "palidez extrema"
+    confianza_minima: 0.75
+    requiere_confirmacion: false
+
+  - id: BR_05_CONVULSIONES
+    nombre: "Convulsiones o crisis epiléptica activa"
+    snomed_code: "91175000"
+    terminos:
+      - "convulsiones"
+      - "crisis convulsiva"
+      - "ataque epiléptico"
+      - "estatus epiléptico"
+      - "sacudidas tónico clónicas"
+    expresiones_coloquiales:
+      - "está convulsionando"
+      - "le dio un ataque y tiembla todo"
+      - "voltea los ojos y se sacude fuerte"
+      - "bota espuma por la boca y se estira"
+      - "ataque con sacudidas del cuerpo"
+    variantes_errores:
+      - "combulsiones"
+      - "conbulcion"
+      - "esta conbulsionando"
+      - "ataque de epilepcia"
+      - "convulciones"
+    descriptores_asociados:
+      - "rigidez corporal"
+      - "mordedura de lengua"
+      - "pérdida de control"
+    confianza_minima: 0.75
+    requiere_confirmacion: false
+
+  - id: BR_06_SIGNOS_ACV
+    nombre: "Signos neurológicos focales de ACV (rostro caído, habla arrastrada, debilidad unilateral)"
+    snomed_code: "230690007"
+    terminos:
+      - "signos de accidente cerebrovascular"
+      - "parálisis facial súbita"
+      - "disartria súbita"
+      - "hemiparesia aguda"
+      - "debilidad súbita de un lado del cuerpo"
+    expresiones_coloquiales:
+      - "rostro caído"
+      - "boca chueca de repente"
+      - "habla arrastrada"
+      - "habla traposo de golpe"
+      - "no puede mover medio cuerpo"
+      - "se le paralizó la mitad de la cara"
+      - "no puede levantar un brazo de repente"
+    variantes_errores:
+      - "voca chueca"
+      - "cara caida de un lado"
+      - "abla arrastrada"
+      - "paralisis de medio cuerpo"
+      - "derrame serebral"
+    descriptores_asociados:
+      - "de un solo lado"
+      - "asimetría facial"
+      - "inicio brusco"
+    confianza_minima: 0.70
+    requiere_confirmacion: false
+
+  - id: BR_07_ANAFILAXIA
+    nombre: "Reacción alérgica grave con hinchazón de cara, labios o vía aérea"
+    snomed_code: "39579001"
+    terminos:
+      - "anafilaxia"
+      - "choque anafiláctico"
+      - "reacción alérgica grave"
+      - "angioedema facial"
+      - "edema de lengua y labios"
+    expresiones_coloquiales:
+      - "se le hincharon la cara y los labios"
+      - "se me cierra la garganta por alergia"
+      - "lengua muy hinchada tras comer"
+      - "hinchazón de labios con falta de aire"
+      - "alergia fuerte que no deja tragar ni respirar"
+    variantes_errores:
+      - "inchazon de cara y labios"
+      - "reaccion alerjica grave"
+      - "lavios muy hinchados por alergia"
+      - "garganta serrada por alergia"
+      - "anafilacsia"
+    descriptores_asociados:
+      - "ronchas generalizadas con ahogo"
+      - "voz ronca súbita"
+      - "tras medicamento o picadura"
+    confianza_minima: 0.75
+    requiere_confirmacion: false
+
+  - id: BR_08_CONFUSION_SUBITA
+    nombre: "Confusión mental o desorientación súbita"
+    snomed_code: "40917007"
+    terminos:
+      - "confusión súbita"
+      - "desorientación aguda"
+      - "delirio agudo"
+      - "alteración brusca del estado mental"
+    expresiones_coloquiales:
+      - "no reconoce a nadie de repente"
+      - "habla incoherencias de golpe"
+      - "no sabe dónde está ni cómo se llama"
+      - "se desorientó totalmente de un momento a otro"
+    variantes_errores:
+      - "confucion subita"
+      - "desorientasion aguda"
+      - "no reconose a su familia"
+      - "confundido de golpe sin sentido"
+    descriptores_asociados:
+      - "cambio brusco de conducta"
+      - "somnolencia extrema anormal"
+    confianza_minima: 0.75
+    requiere_confirmacion: true
+
+  - id: BR_09_ABDOMEN_AGUDO
+    nombre: "Dolor abdominal intenso y súbito"
+    snomed_code: "21522001"
+    terminos:
+      - "dolor abdominal intenso y súbito"
+      - "abdomen agudo"
+      - "rigidez abdominal severa"
+      - "dolor abdominal insoportable"
+    expresiones_coloquiales:
+      - "dolor de barriga insoportable de golpe"
+      - "barriga dura como tabla"
+      - "me hinca horrible la barriga sin parar"
+      - "dolor fortísimo en el vientre que no me deja enderezar"
+    variantes_errores:
+      - "dolor abdominal inssoportable"
+      - "dolor de varriga insoportable"
+      - "abdomen duro y dolor orrible"
+      - "dolor subito muy fuerte en la panza"
+    descriptores_asociados:
+      - "en tabla"
+      - "súbito como puñalada"
+      - "vómitos persistentes asociados"
+    confianza_minima: 0.75
+    requiere_confirmacion: true
+
+  - id: BR_10_MENINGISMO
+    nombre: "Rigidez de cuello acompañada de fiebre"
+    snomed_code: "161882006"
+    terminos:
+      - "rigidez de cuello con fiebre"
+      - "rigidez de nuca con fiebre"
+      - "signos meníngeos febriles"
+      - "cuello rígido y fiebre alta"
+    expresiones_coloquiales:
+      - "cuello duro que no puede doblar con calentura"
+      - "nuca tiesa y mucha fiebre"
+      - "no puede pegar la barbilla al pecho y vuela en fiebre"
+    variantes_errores:
+      - "rijidez de cuello con fiebre"
+      - "cuello tiezo con fiebre"
+      - "nuca rigida y fievre"
+    descriptores_asociados:
+      - "molestia intensa a la luz"
+      - "cefalea explosiva"
+    confianza_minima: 0.75
+    requiere_confirmacion: false
+
+  - id: BR_11_CRISIS_SALUD_MENTAL
+    nombre: "Crisis de salud mental con ideas de hacerse daño"
+    snomed_code: "267073005"
+    terminos:
+      - "ideación suicida activa"
+      - "ideas de hacerse daño"
+      - "intento de autolesión"
+      - "crisis suicida aguda"
+    expresiones_coloquiales:
+      - "quiero quitarme la vida"
+      - "tengo ganas de hacerme daño"
+      - "no quiero seguir viviendo"
+      - "pienso en matarme"
+      - "quiero acabar con mi vida"
+    variantes_errores:
+      - "ideas de aserse daño"
+      - "quiero aserme daño"
+      - "no kiero vivir mas"
+      - "intento de suisidio"
+      - "me kiero matar"
+    descriptores_asociados:
+      - "desesperanza extrema"
+      - "plan de autolesión"
+    confianza_minima: 0.65
+    requiere_confirmacion: false
+
+  - id: BR_12_INTOXICACION_AGUDA
+    nombre: "Intoxicación aguda, ingesta de sustancias tóxicas o sobredosis"
+    snomed_code: "75478009"
+    terminos:
+      - "intoxicación aguda"
+      - "sobredosis de medicamentos"
+      - "ingesta de sustancia tóxica"
+      - "envenenamiento agudo"
+    expresiones_coloquiales:
+      - "tomó veneno"
+      - "tomó demasiadas pastillas juntas"
+      - "tragó lejía"
+      - "bebió raticida o insecticida"
+      - "se intoxicó con químico"
+    variantes_errores:
+      - "intoxicasion aguda"
+      - "sovredosis de pastillas"
+      - "tomo lejilla"
+      - "enbenenamiento"
+    descriptores_asociados:
+      - "quemadura en boca"
+      - "somnolencia tras ingesta"
+    confianza_minima: 0.70
+    requiere_confirmacion: false
+
+  - id: BR_13_FIEBRE_PETEQUIAS
+    nombre: "Fiebre alta con manchas rojas o moradas en la piel (petequias)"
+    snomed_code: "271813007"
+    terminos:
+      - "fiebre con petequias"
+      - "fiebre alta con púrpura"
+      - "exantema hemorrágico con fiebre"
+      - "manchas violáceas febriles que no desaparecen a la presión"
+    expresiones_coloquiales:
+      - "calentura fuerte con manchitas moradas en la piel"
+      - "puntitos de sangre bajo la piel y fiebre alta"
+      - "moretones repentinos por el cuerpo con mucha fiebre"
+    variantes_errores:
+      - "fiebre con petekias"
+      - "manchas moradas y fievre alta"
+      - "puntitos morados en la piel con fiebre"
+    descriptores_asociados:
+      - "no blanquean al presionar"
+      - "aparición rápida"
+    confianza_minima: 0.75
+    requiere_confirmacion: false
