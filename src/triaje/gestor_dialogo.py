@@ -27,10 +27,12 @@ from triaje.extraccion import (
     TrazaDecision,
     extraer_menciones,
 )
+from triaje.gemini_nlu import interpretar_con_gemini
 from triaje.motor_riesgo import (
     BanderaRiesgo,
     NivelRiesgo,
     ResultadoRiesgo,
+    TrazaRiesgo,
     evaluar_riesgo,
 )
 from triaje.nlg import GeneradorNLG
@@ -363,6 +365,96 @@ class GestorDialogo:
             menciones_nuevas = list(extraccion.menciones) if extraccion else []
             entidades_nuevas = list(extraccion.entidades) if extraccion else []
             ambiguedades_actuales = list(extraccion.ambiguedades) if extraccion else []
+            normalizado_turno = _normalizar(mensaje_limpio)
+            consulta_local = (
+                self._detectar_consulta_vitalcor_local(normalizado_turno)
+                if mensaje_valido and not menciones_nuevas and not ambiguedades_actuales
+                else None
+            )
+            if consulta_local is not None:
+                return self._responder_consulta_vitalcor(consulta_local, sesion, cambios)
+
+            if (
+                mensaje_valido
+                and not menciones_nuevas
+                and not ambiguedades_actuales
+                and self._tipo_mensaje_no_clinico(mensaje_limpio) not in {"saludo", "vacio"}
+                and self._intencion_sin_sintomas(mensaje_limpio) is None
+                and normalizado_turno not in (_RESPUESTAS_SI | _RESPUESTAS_NO | _NO_SE)
+            ):
+                gemini_res = interpretar_con_gemini(
+                    mensaje_limpio,
+                    self._base,
+                    pregunta_pendiente=(
+                        self._texto_pregunta(sesion.dato_pendiente)
+                        if sesion.dato_pendiente
+                        else None
+                    ),
+                )
+                if gemini_res is not None:
+                    if gemini_res.menciones:
+                        menciones_nuevas = list(gemini_res.menciones)
+                    hay_bandera_gemini = any(
+                        mencion.tipo == "bandera_roja" for mencion in menciones_nuevas
+                    )
+                    if gemini_res.emergencia_no_catalogada and not hay_bandera_gemini:
+                        riesgo_emergencia = ResultadoRiesgo(
+                            nivel=NivelRiesgo.EMERGENCIA,
+                            motivo=(
+                                "Su caso es una emergencia aunque no sea del corazón. "
+                                "En VitalCor lo atenderemos y estabilizaremos de inmediato "
+                                "y, si hace falta, coordinaremos el traslado al hospital adecuado."
+                            ),
+                            banderas=[
+                                BanderaRiesgo(
+                                    concepto="EMERGENCIA_NO_CATALOGADA",
+                                    nombre="emergencia o trauma grave reportado",
+                                    texto_original="",
+                                    asercion=EstadoAsercion.PRESENTE,
+                                    confianza=0.90,
+                                    sujeto=sesion.sujeto_paciente,
+                                    estado="ACTIVA",
+                                    requiere_confirmacion=False,
+                                )
+                            ],
+                            puntaje=1.0,
+                            traza=[
+                                TrazaRiesgo(
+                                    regla="R_EMERGENCIA_NO_CATALOGADA",
+                                    decision="EMERGENCIA",
+                                    evidencia="emergencia_no_catalogada=True",
+                                    justificacion=(
+                                        "El respaldo NLU detectó una emergencia grave; "
+                                        "se activa estabilización inmediata (Ley N.° 27604)."
+                                    ),
+                                )
+                            ],
+                            requiere_confirmacion=False,
+                        )
+                        sesion.riesgo = riesgo_emergencia
+                        return self._finalizar_emergencia(sesion, riesgo_emergencia, cambios)
+                    if gemini_res.consulta_informativa is not None and not menciones_nuevas:
+                        return self._responder_consulta_vitalcor(
+                            gemini_res.consulta_informativa, sesion, cambios
+                        )
+                    if (
+                        (gemini_res.fuera_de_dominio or gemini_res.es_menor_o_gestante is not None)
+                        and not menciones_nuevas
+                    ):
+                        return self._responder_fuera_de_dominio(
+                            gemini_res.area_excluida,
+                            gemini_res.es_menor_o_gestante,
+                            sesion,
+                            cambios,
+                        )
+                    if gemini_res.respuesta_conversacional and not menciones_nuevas:
+                        return self._respuesta(
+                            sesion,
+                            EstadoDialogo.RECOLECCION,
+                            gemini_res.respuesta_conversacional,
+                            cambios,
+                            requiere_respuesta=True,
+                        )
             correccion_sujeto = _es_correccion_sujeto(mensaje_limpio)
             sujeto_explicito = self._sujeto_explicito(extraccion)
             if correccion_sujeto and sujeto_explicito:
@@ -1058,12 +1150,19 @@ class GestorDialogo:
                     cambios,
                     mensaje,
                 )
-            sesion.datos_resueltos.add(sesion.dato_pendiente)
+            if sesion.dato_pendiente != "sintomas":
+                sesion.datos_resueltos.add(sesion.dato_pendiente)
             sesion.dato_pendiente = None
 
         pregunta = self._siguiente_pregunta(sesion)
         if pregunta is None:
-            respuesta = self._nlg.mensaje_sin_sintomas("espera")
+            respuesta = (
+                "No logré identificar un síntoma específico en tu mensaje. "
+                "Por favor descríbelo con otras palabras (por ejemplo: fiebre, "
+                "dolor en el pecho, falta de aire, sangrado o mareo). Si es una "
+                "urgencia grave, llama de inmediato al "
+                f"{self._base.config_doc.telefonos_emergencia.samu.numero} (SAMU)."
+            )
             return self._respuesta(
                 sesion,
                 EstadoDialogo.RECOLECCION,
@@ -1328,6 +1427,172 @@ class GestorDialogo:
             requiere_respuesta=True,
         )
 
+    def _detectar_consulta_vitalcor_local(self, normalizado: str) -> str | None:
+        if self._base.clinica_doc is None:
+            return None
+        if any(
+            clave in normalizado
+            for clave in (
+                "precio",
+                "tarifa",
+                "cuanto cuesta",
+                "costo",
+                "seguro",
+                "essalud",
+                "sis",
+                "eps",
+                "cobertura",
+            )
+        ):
+            return "tarifas_seguros"
+        if any(
+            clave in normalizado
+            for clave in (
+                "que pastilla",
+                "que medicamento",
+                "dosis",
+                "receta",
+                "interpreta mi ecg",
+                "interpretar ecg",
+                "diagnosticame",
+            )
+        ):
+            return "medicamentos_diagnostico"
+        if any(
+            clave in normalizado
+            for clave in (
+                "horario",
+                "donde queda",
+                "direccion",
+                "ubicacion",
+                "telefono",
+                "whatsapp",
+                "sacar cita",
+                "requisitos para cita",
+            )
+        ):
+            return "horarios_ubicacion"
+        if any(
+            clave in normalizado
+            for clave in (
+                "que servicios",
+                "especialidades tienen",
+                "hacen ecocardiograma",
+                "hacen electrocardiograma",
+                "hacen holter",
+                "hacen mapa",
+                "que examenes",
+            )
+        ):
+            return "servicios_examenes"
+        return None
+
+    def _responder_consulta_vitalcor(
+        self,
+        tipo: str,
+        sesion: _Sesion,
+        cambios: list[TransicionDialogo],
+    ) -> RespuestaDialogo:
+        clinica_doc = self._base.clinica_doc
+        samu = self._base.config_doc.telefonos_emergencia.samu.numero
+        if clinica_doc is None:
+            respuesta = (
+                "Puedo ayudarte con orientación preliminar sobre síntomas. "
+                "¿Qué molestia presentas actualmente?"
+            )
+        elif tipo == "tarifas_seguros":
+            c = clinica_doc.clinica
+            respuesta = (
+                f"Como asistente de orientación de {c.nombre_comercial} no cotizo tarifas "
+                "ni informo sobre coberturas o seguros; esas consultas las resuelven "
+                f"Admisión y Caja en la central {c.central_citas} o por WhatsApp "
+                f"al {c.whatsapp_citas}. {c.nota_emergencia_ley}"
+            )
+        elif tipo == "medicamentos_diagnostico":
+            c = clinica_doc.clinica
+            respuesta = (
+                "No puedo indicar dosis de medicamentos, recomendar automedicación, "
+                "realizar diagnósticos ni interpretar exámenes o ECG; esa evaluación "
+                "corresponde exclusivamente al médico. Si presentas dolor de pecho, "
+                f"falta de aire o malestar intenso, acude a Emergencia {c.nombre_comercial} "
+                f"({c.horario_emergencias}) o llama al {samu} (SAMU)."
+            )
+        elif tipo == "horarios_ubicacion":
+            c = clinica_doc.clinica
+            docs = ", ".join(c.documentos_cita)
+            respuesta = (
+                f"{c.denominacion_completa} ({c.ciudad}):\n"
+                f"- Dirección: {c.direccion}\n"
+                f"- Emergencias: {c.horario_emergencias} | Tópico 24 h: {c.topico_emergencias}\n"
+                f"- Consulta externa: {c.horario_consulta_externa}\n"
+                f"- Citas: central {c.central_citas} | WhatsApp {c.whatsapp_citas}\n"
+                f"- Documentos para cita: {docs}.\n"
+                f"{c.nota_emergencia_ley}"
+            )
+        else:
+            c = clinica_doc.clinica
+            unidades = "; ".join(clinica_doc.unidades_disponibles)
+            examenes = "; ".join(clinica_doc.examenes_disponibles)
+            respuesta = (
+                f"{c.nombre_comercial} atiende emergencias cardiovasculares 24/7 y "
+                "consulta externa especializada para adultos (18+ años):\n"
+                f"- Unidades: {unidades}.\n"
+                f"- Exámenes en sede: {examenes}.\n"
+                "- Nota: en fase 1 no realiza cirugía a corazón abierto, cateterismo/"
+                "hemodinamia ni resonancia cardiaca (se estabiliza y deriva con convenio). "
+                f"Citas: {c.central_citas} | WhatsApp {c.whatsapp_citas}."
+            )
+        return self._respuesta(
+            sesion,
+            EstadoDialogo.RECOLECCION,
+            respuesta,
+            cambios,
+            requiere_respuesta=True,
+        )
+
+    def _responder_fuera_de_dominio(
+        self,
+        area_excluida: str | None,
+        es_menor_o_gestante: str | None,
+        sesion: _Sesion,
+        cambios: list[TransicionDialogo],
+    ) -> RespuestaDialogo:
+        clinica_doc = self._base.clinica_doc
+        samu = self._base.config_doc.telefonos_emergencia.samu.numero
+        nombre = clinica_doc.clinica.nombre_comercial if clinica_doc else "VitalCor"
+        if es_menor_o_gestante in {"menor", "gestante"}:
+            respuesta = (
+                f"En {nombre} atendemos consulta externa de adultos (18 años o más). "
+                "Si es una emergencia, la atenderemos y estabilizaremos de inmediato "
+                "(Ley N.° 27604); para su control habitual te recomendamos acudir a un "
+                "centro u hospital con pediatría u obstetricia."
+            )
+        elif clinica_doc is not None and area_excluida in clinica_doc.exclusiones:
+            exc = clinica_doc.exclusiones[area_excluida]
+            respuesta = (
+                f"En {nombre} atendemos problemas del corazón y emergencias "
+                f"cardiovasculares. Esa consulta corresponde a {exc.especialidad}; en "
+                f"{nombre} no contamos con ese servicio, por lo que te sugiero acudir a "
+                f"{exc.destino}. Si aparece dolor de pecho, falta de aire, desmayo o "
+                f"cualquier peligro de vida, acude de inmediato a nuestra Unidad de "
+                f"Emergencia 24/7 o llama al {samu} (SAMU)."
+            )
+        else:
+            respuesta = (
+                f"En {nombre} atendemos problemas del corazón y emergencias "
+                "cardiovasculares. Por lo que describes, tu consulta corresponde a un "
+                "centro de salud o a otra especialidad médica. Si aparece dolor de pecho, "
+                f"falta de aire, desmayo o peligro de vida, llama al {samu} (SAMU) o "
+                "acude a Emergencia."
+            )
+        return self._respuesta(
+            sesion,
+            EstadoDialogo.RECOLECCION,
+            respuesta,
+            cambios,
+            requiere_respuesta=True,
+        )
+
     def _mensaje_bienvenida(self) -> str:
         aviso = self._base.mensajes_doc.avisos_legales.inicio_conversacion.format(
             tel_samu=self._base.config_doc.telefonos_emergencia.samu.numero,
@@ -1350,6 +1615,8 @@ class GestorDialogo:
             return "no_se"
         if palabras & {"hola", "holi", "buenos", "buenas", "saludos", "hey"}:
             return "saludo"
+        if re.search(r"\b(?:me llamo|mi nombre es|soy)\s+[a-záéíóúüñ]+", normalizado):
+            return "presentacion"
         if palabras & {"gracias", "agradecido", "agradecida"}:
             return "agradecimiento"
         if palabras & {"idiota", "estupido", "estupida", "tonto", "tonta", "imbecil"}:
@@ -1373,6 +1640,10 @@ class GestorDialogo:
         if tipo == "saludo":
             return (
                 "¡Hola! Puedo orientarte sobre síntomas, sin reemplazar a un profesional de salud."
+            )
+        if tipo == "presentacion":
+            return (
+                "¡Mucho gusto! Estoy lista para apoyarte con tu triaje preliminar en VitalCor. "
             )
         if tipo == "agradecimiento":
             return "De nada. Para continuar con la orientación, "

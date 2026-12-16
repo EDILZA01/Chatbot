@@ -83,7 +83,7 @@ def _cargar_modelo(ruta: str) -> Any | None:
     try:
         import spacy
 
-        return spacy.load(ruta)
+        return spacy.load(ruta, disable=["ner"])
     except (ImportError, OSError, ValueError):
         logger.warning("No se pudo cargar el modelo spaCy local; se usará segmentación por reglas.")
         return None

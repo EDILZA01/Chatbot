@@ -122,6 +122,9 @@ banderas_rojas:
       - "no le para la sangre"
       - "escupe bastante sangre"
       - "sangra a chorros"
+      - "estoy sangrando"
+      - "sangrando mucho"
+      - "sangro mucho"
     variantes_errores:
       - "bomito con sangre"
       - "vomito con sangrre"

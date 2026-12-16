@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import threading
 import time
 from collections.abc import Sequence
@@ -18,6 +19,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.rate_limit import SlidingWindowRateLimiter
 from app.schemas import ChatRequest, ChatResponse, HealthResponse, ResetRequest, TelefonoRespuesta
+from triaje.clausulas import segmentar_clausulas
 from triaje.config_loader import ApiConfig, BaseConocimientoTriaje, cargar_base_conocimiento
 from triaje.gestor_dialogo import GestorDialogo, RespuestaDialogo
 from triaje.motor_riesgo import NivelRiesgo, ResultadoRiesgo
@@ -34,9 +36,25 @@ _SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "no-referrer",
-    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Permissions-Policy": "camera=(), microphone=(self), geolocation=()",
 }
 _LOGGER = logging.getLogger("triaje.api")
+
+
+def _cargar_env_local() -> None:
+    """Carga variables de entorno desde `.env` si existe en la raíz del proyecto."""
+    ruta_env = Path(__file__).resolve().parent.parent / ".env"
+    if not ruta_env.is_file():
+        return
+    for linea in ruta_env.read_text(encoding="utf-8").splitlines():
+        limpia = linea.strip()
+        if not limpia or limpia.startswith("#") or "=" not in limpia:
+            continue
+        clave, valor = limpia.split("=", 1)
+        clave = clave.strip()
+        valor = valor.strip().strip('"').strip("'")
+        if clave:
+            os.environ.setdefault(clave, valor)
 
 
 def _event_log(evento: str, **campos: object) -> None:
@@ -89,7 +107,9 @@ def create_app(
     rate_limit_window_seconds: int | None = None,
 ) -> FastAPI:
     """Crea una aplicación aislada, configurable y lista para pruebas."""
+    _cargar_env_local()
     conocimiento = base or cargar_base_conocimiento()
+    segmentar_clausulas("hola")
     gestor_dialogo = gestor or GestorDialogo(base=conocimiento)
     config_api = conocimiento.config_doc.api
     api_config = ApiConfig(

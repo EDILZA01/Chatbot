@@ -335,6 +335,17 @@ button:disabled {
   box-shadow: none;
 }
 
+.mic-button {
+  min-width: 5.2rem;
+}
+
+.mic-button.is-listening {
+  border-color: #ef4444;
+  background: #3b1219;
+  color: #fecaca;
+  box-shadow: 0 0 0 3px rgb(239 68 68 / 25%);
+}
+
 .debug-output {
   max-height: 360px;
   overflow: auto;

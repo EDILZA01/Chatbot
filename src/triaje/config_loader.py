@@ -626,6 +626,49 @@ class PreprocesamientoArchivo(ModeloEstricto):
 # ---------------------------------------------------------------------------
 
 
+class ClinicaDatosConfig(ModeloEstricto):
+    """Identidad, horarios y contactos institucionales de la clínica."""
+
+    nombre_comercial: str = Field(min_length=2)
+    denominacion_completa: str = Field(min_length=5)
+    lema: str = Field(min_length=5)
+    categoria: str = Field(min_length=2)
+    ciudad: str = Field(min_length=2)
+    direccion: str = Field(min_length=5)
+    horario_emergencias: str = Field(min_length=5)
+    horario_consulta_externa: str = Field(min_length=5)
+    central_citas: str = Field(min_length=4)
+    whatsapp_citas: str = Field(min_length=4)
+    topico_emergencias: str = Field(min_length=4)
+    documentos_cita: list[str] = Field(min_length=1)
+    nota_emergencia_ley: str = Field(min_length=10)
+
+
+class ExclusionClinicaConfig(ModeloEstricto):
+    """Especialidad o cuadro fuera de dominio con su destino de derivación."""
+
+    especialidad: str = Field(min_length=3)
+    ejemplos: list[str] = Field(min_length=1)
+    destino: str = Field(min_length=5)
+
+
+class ReglasContenidoConfig(ModeloEstricto):
+    """Límites explícitos anti-alucinación para el asistente."""
+
+    no_permitido: list[str] = Field(min_length=1)
+
+
+class ClinicaVitalCorArchivo(ModeloEstricto):
+    """Estructura raíz de `clinica_vitalcor.yaml`."""
+
+    version: str = Field(min_length=1)
+    clinica: ClinicaDatosConfig
+    unidades_disponibles: list[str] = Field(min_length=1)
+    examenes_disponibles: list[str] = Field(min_length=1)
+    exclusiones: dict[str, ExclusionClinicaConfig] = Field(min_length=1)
+    reglas_contenido: ReglasContenidoConfig
+
+
 class BaseConocimientoTriaje(ModeloEstricto):
     """Contenedor maestro validado de todos los archivos YAML de `/config`."""
 
@@ -636,6 +679,7 @@ class BaseConocimientoTriaje(ModeloEstricto):
     config_doc: ConfigGeneralArchivo
     mensajes_doc: MensajesArchivo
     preprocesamiento_doc: PreprocesamientoArchivo
+    clinica_doc: ClinicaVitalCorArchivo | None = None
 
     @property
     def banderas_rojas(self) -> list[BanderaRojaConfig]:
@@ -847,6 +891,16 @@ def cargar_base_conocimiento(
         _leer_yaml(carpeta / "preprocesamiento.yaml"),
         "preprocesamiento.yaml",
     )
+    ruta_clinica = carpeta / "clinica_vitalcor.yaml"
+    clinica_doc: ClinicaVitalCorArchivo | None = (
+        _validar_modelo(
+            ClinicaVitalCorArchivo,
+            _leer_yaml(ruta_clinica),
+            "clinica_vitalcor.yaml",
+        )
+        if ruta_clinica.is_file()
+        else None
+    )
 
     try:
         return BaseConocimientoTriaje(
@@ -857,6 +911,7 @@ def cargar_base_conocimiento(
             config_doc=config_doc,
             mensajes_doc=mensajes_doc,
             preprocesamiento_doc=preprocesamiento_doc,
+            clinica_doc=clinica_doc,
         )
     except ValidationError as exc:
         raise ErrorConfiguracionTriaje(

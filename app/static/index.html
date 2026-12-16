@@ -4,16 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b111a">
-    <title>Orientación preliminar de salud</title>
+    <title>VitalCor · Orientación preliminar cardiovascular</title>
     <link rel="stylesheet" href="/static/styles.css">
     <script src="/static/chat.js" defer></script>
   </head>
   <body>
     <main class="app-shell">
       <header class="page-header">
-        <p class="eyebrow">Orientación de salud</p>
+        <p class="eyebrow">VitalCor · Clínica Cardiovascular del Altiplano</p>
         <h1>¿Cómo te sientes?</h1>
-        <p class="intro">Cuéntame qué molestias tienes. Te ayudaré a identificar el nivel de atención recomendado.</p>
+        <p class="intro">Cuéntame qué molestias tienes. Atendemos emergencias 24/7 y consulta cardiovascular para adultos.</p>
       </header>
 
       <aside class="legal-notice" aria-label="Aviso importante">
@@ -31,6 +31,8 @@
           <div class="input-row">
             <textarea id="message" name="mensaje" rows="2" maxlength="1000"
               placeholder="Por ejemplo: tengo tos desde ayer" required></textarea>
+            <button id="mic-button" class="secondary-button mic-button" type="button"
+              aria-label="Dictar por voz" aria-pressed="false" title="Dictar por voz" hidden>Dictar</button>
             <button id="send-button" type="submit">Enviar</button>
           </div>
           <p class="input-hint">

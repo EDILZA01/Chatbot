@@ -1,0 +1,90 @@
+version: "1.0"
+
+clinica:
+  nombre_comercial: "VitalCor"
+  denominacion_completa: "VitalCor - Clínica Cardiovascular del Altiplano"
+  lema: "El corazón del altiplano, en las mejores manos."
+  categoria: "II-E (propuesta, establecimiento especializado en cardiología)"
+  ciudad: "Puno, Perú (~3 800 msnm)"
+  direccion: "Av. Floral N.° 1250, urbanización Chanu Chanu, Puno (simulada)"
+  horario_emergencias: "24 horas, los 365 días del año"
+  horario_consulta_externa: "Lunes a viernes de 07:00 a 20:00; sábados de 08:00 a 14:00; domingos y feriados solo emergencia"
+  central_citas: "(051) 36-5000"
+  whatsapp_citas: "951 000 100"
+  topico_emergencias: "(051) 36-5911 / 951 000 911"
+  documentos_cita:
+    - "DNI o documento de identidad"
+    - "Orden médica (cuando el examen o procedimiento la requiere)"
+    - "Exámenes previos (ECG, ecocardiogramas, laboratorios, informes de alta) si los tiene"
+  nota_emergencia_ley: "En emergencia no se exige ningún documento ni pago previo para atender y estabilizar (Ley N.° 27604)."
+
+unidades_disponibles:
+  - "Cardiología clínica general"
+  - "Unidad de Hipertensión Arterial (UHTA)"
+  - "Unidad de Arritmias"
+  - "Unidad de Insuficiencia Cardiaca"
+  - "Rehabilitación cardiaca"
+  - "Cardiología de altura"
+  - "Prevención y riesgo cardiovascular"
+  - "Evaluación de riesgo quirúrgico preoperatorio"
+
+examenes_disponibles:
+  - "Electrocardiograma (ECG) de 12 derivaciones (24 h)"
+  - "Ecocardiograma Doppler transtorácico y ecografía focalizada (POCUS)"
+  - "Prueba de esfuerzo (ergometría)"
+  - "Holter de ritmo (24 y 48 h) y MAPA (24 h)"
+  - "Radiografía de tórax digital portátil (24 h)"
+  - "Laboratorio de biomarcadores cardiacos 24 h (troponina, CK-MB, BNP/NT-proBNP, D-dímero)"
+
+exclusiones:
+  medicina_general:
+    especialidad: "Medicina General / Centro de salud I-3 o I-4"
+    ejemplos: ["resfrío", "gripe", "faringitis", "amigdalitis", "bronquitis leve", "diarrea", "infección urinaria no complicada"]
+    destino: "posta o centro de salud I-3 / I-4 o consulta de medicina general"
+  gastroenterologia:
+    especialidad: "Gastroenterología / Medicina Interna"
+    ejemplos: ["gastritis", "reflujo", "colon irritable", "hepatitis", "cólicos"]
+    destino: "centro de salud (cuadros leves) u hospital general / gastroenterología"
+  traumatologia:
+    especialidad: "Traumatología y Ortopedia"
+    ejemplos: ["fracturas", "esguinces", "luxaciones", "lumbalgia", "artrosis", "dolor de pie", "dolor de rodilla"]
+    destino: "hospital general con traumatología"
+  dermatologia:
+    especialidad: "Dermatología"
+    ejemplos: ["acné", "dermatitis", "hongos", "lesiones de piel", "alergias cutáneas"]
+    destino: "consultorio de dermatología o centro de salud"
+  odontologia:
+    especialidad: "Odontología"
+    ejemplos: ["caries", "dolor dental", "dolor de muela", "extracciones"]
+    destino: "consultorio odontológico o centro de salud"
+  oftalmologia:
+    especialidad: "Oftalmología"
+    ejemplos: ["disminución de visión", "conjuntivitis", "cuerpo extraño ocular"]
+    destino: "consultorio oftalmológico u hospital con oftalmología"
+  ginecologia:
+    especialidad: "Ginecología y Obstetricia"
+    ejemplos: ["control prenatal", "parto", "patología ginecológica"]
+    destino: "centro de salud con obstetricia u hospital con gineco-obstetricia"
+  pediatria:
+    especialidad: "Pediatría / Cardiología Pediátrica"
+    ejemplos: ["control del niño sano", "vacunas", "fiebre en niños", "atención pediátrica"]
+    destino: "centro de salud u hospital con pediatría (VitalCor atiende consulta externa a adultos desde los 18 años)"
+  salud_mental:
+    especialidad: "Psiquiatría y Salud Mental"
+    ejemplos: ["depresión", "ansiedad", "crisis de pánico", "adicciones"]
+    destino: "Centro de Salud Mental Comunitario, hospital con psiquiatría o línea 113 (Infosalud)"
+  alta_complejidad:
+    especialidad: "Centro terciario de alta complejidad cardiovascular"
+    ejemplos: ["cirugía a corazón abierto", "cateterismo", "stents", "trasplante cardiaco", "implante de marcapasos definitivo", "ablación", "TAVI", "resonancia cardiaca", "tomografía coronaria"]
+    destino: "centro terciario con hemodinamia o cirugía cardiovascular (ej. Arequipa o INCOR Lima según seguro)"
+  otra_especialidad:
+    especialidad: "Hospital general o especialista correspondiente"
+    ejemplos: ["neumología", "nefrología", "neurología", "urología", "endocrinología", "otorrinolaringología", "oncología", "reumatología", "cirugía general"]
+    destino: "hospital general o al especialista correspondiente"
+
+reglas_contenido:
+  no_permitido:
+    - "Indicar o recomendar dosis de medicamentos, automedicación ni suspender o cambiar tratamientos."
+    - "Dar un diagnóstico médico ni interpretar resultados de ECG o laboratorio."
+    - "Cotizar tarifas ni informar sobre coberturas o seguros (derivar a Admisión y Caja)."
+    - "Compartir datos internos de plantilla, convenios detallados o licenciamiento."

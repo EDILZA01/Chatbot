@@ -2,6 +2,7 @@
 
 const form = document.getElementById("chat-form");
 const input = document.getElementById("message");
+const micButton = document.getElementById("mic-button");
 const sendButton = document.getElementById("send-button");
 const resetButton = document.getElementById("reset-button");
 const debugButton = document.getElementById("debug-button");
@@ -13,6 +14,9 @@ const emergencyActions = document.getElementById("emergency-actions");
 let sessionId = null;
 let finalized = false;
 let busy = false;
+let recognition = null;
+let listening = false;
+let baseDraft = "";
 
 function addMessage(text, kind, emergency) {
   const paragraph = document.createElement("p");
@@ -28,8 +32,14 @@ function addMessage(text, kind, emergency) {
 function setBusy(value) {
   busy = value;
   sendButton.disabled = value || finalized;
+  if (micButton) {
+    micButton.disabled = value || finalized;
+  }
   resetButton.disabled = value;
   input.disabled = value || finalized;
+  if ((value || finalized) && listening && recognition) {
+    recognition.stop();
+  }
 }
 
 function setStatus(text) {
@@ -79,7 +89,75 @@ function applyResult(result) {
     setStatus("Puedes responder o añadir más información cuando quieras.");
   }
   sendButton.disabled = finalized || busy;
+  if (micButton) {
+    micButton.disabled = finalized || busy;
+  }
   input.disabled = finalized || busy;
+}
+
+function setupVoiceDictation() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition || !micButton) {
+    return;
+  }
+  micButton.hidden = false;
+  recognition = new SpeechRecognition();
+  recognition.lang = "es-PE";
+  recognition.interimResults = true;
+  recognition.continuous = false;
+
+  recognition.onstart = () => {
+    listening = true;
+    baseDraft = input.value.trim();
+    micButton.classList.add("is-listening");
+    micButton.setAttribute("aria-pressed", "true");
+    micButton.textContent = "Detener";
+    setStatus("Escuchando… habla ahora.");
+  };
+
+  recognition.onresult = (event) => {
+    let transcript = "";
+    for (let i = 0; i < event.results.length; i += 1) {
+      transcript += event.results[i][0].transcript;
+    }
+    const clean = transcript.trim();
+    input.value = baseDraft && clean ? `${baseDraft} ${clean}` : clean || baseDraft;
+  };
+
+  recognition.onerror = (event) => {
+    if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+      setStatus("Permiso de micrófono denegado. Habilítalo en tu navegador.");
+    } else if (event.error === "no-speech") {
+      setStatus("No se detectó voz. Inténtalo nuevamente.");
+    } else if (event.error !== "aborted") {
+      setStatus("No se pudo completar el dictado por voz.");
+    }
+  };
+
+  recognition.onend = () => {
+    listening = false;
+    micButton.classList.remove("is-listening");
+    micButton.setAttribute("aria-pressed", "false");
+    micButton.textContent = "Dictar";
+    if (!busy && !finalized) {
+      input.focus();
+    }
+  };
+
+  micButton.addEventListener("click", () => {
+    if (busy || finalized || !recognition) {
+      return;
+    }
+    if (listening) {
+      recognition.stop();
+    } else {
+      try {
+        recognition.start();
+      } catch (_err) {
+        setStatus("No se pudo iniciar el micrófono.");
+      }
+    }
+  });
 }
 
 input.addEventListener("keydown", (event) => {
@@ -172,4 +250,5 @@ async function initialize() {
   }
 }
 
+setupVoiceDictation();
 initialize();
